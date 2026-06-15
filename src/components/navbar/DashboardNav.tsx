@@ -85,7 +85,7 @@ export default function DashboardNav({
   }, []);
 
   const isActive = (href: string) =>
-    href === '/dashboard' ? pathname === '/dashboard' : pathname.startsWith(href);
+    href === '/dashboard' ? pathname === '/dashboard' : (pathname?.startsWith(href) ?? false);
 
   const handleLogout = async () => {
     setLoggingOut(true);

@@ -1,7 +1,7 @@
 ﻿.hero {
   position: relative;
-  background: linear-gradient(135deg, var(--color-bg-hero) 0%, var(--color-primary) 100%);
-  color: var(--color-white);
+  background: linear-gradient(135deg, #172e52 0%, #1e4078 100%);
+  color: #ffffff;
   padding: calc(var(--navbar-height) + 64px) 0 96px;
   overflow: hidden;
 }
@@ -39,7 +39,7 @@
 .label {
   align-self: flex-start;
   background-color: rgba(212, 144, 10, 0.15);
-  color: var(--color-accent);
+  color: #d4900a;
   border: 1px solid rgba(212, 144, 10, 0.4);
   padding: 8px 18px;
   border-radius: 999px;
@@ -51,11 +51,11 @@
   font-size: 48px;
   font-weight: 800;
   line-height: 1.15;
-  color: var(--color-white);
+  color: #ffffff;
 }
 
 .accent {
-  color: var(--color-accent);
+  color: #d4900a;
 }
 
 .subtext {
@@ -92,19 +92,19 @@
 }
 
 .scanButton {
-  background-color: var(--color-accent);
-  color: var(--color-primary);
+  background-color: #d4900a;
+  color: #1e4078;
   font-weight: 700;
   font-size: 15px;
   padding: 12px 28px;
   border-radius: 999px;
   transition:
-    background-color var(--transition-base),
-    transform var(--transition-base);
+    background-color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .scanButton:hover {
-  background-color: var(--color-accent-dark);
+  background-color: #b67d08;
   transform: scale(1.03);
 }
 

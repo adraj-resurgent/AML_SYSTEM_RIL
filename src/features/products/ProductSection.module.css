@@ -1,5 +1,8 @@
+/* Colors are hardcoded (not var(--…)) because the Next.js 16 Turbopack
+   production build on Render drops CSS custom properties, which stripped
+   the arrow/heading styling on deploy. */
 .section {
-  background-color: var(--color-white);
+  background-color: #ffffff;
   padding: 88px 0;
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
@@ -17,13 +20,13 @@
 
 .heading {
   font-size: 38px;
-  color: var(--color-primary);
+  color: #1e4078;
 }
 
 /* ---------- Carousel ---------- */
 .carouselWrap {
   position: relative;
-  max-width: calc(var(--max-width) + 96px);
+  max-width: calc(1200px + 96px);
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -36,20 +39,21 @@
   gap: 28px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
   padding: 16px 4px 24px;
   scrollbar-width: thin;
-  scrollbar-color: var(--color-accent) transparent;
+  scrollbar-color: #f5a623 transparent;
 }
 
 .track::-webkit-scrollbar {
   height: 8px;
 }
 .track::-webkit-scrollbar-thumb {
-  background-color: var(--color-accent);
+  background-color: #f5a623;
   border-radius: 4px;
 }
 .track::-webkit-scrollbar-track {
-  background-color: var(--color-bg-light);
+  background-color: #f0f4fa;
   border-radius: 4px;
 }
 
@@ -61,17 +65,15 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background-color: var(--color-primary);
-  color: var(--color-white);
-  box-shadow: var(--shadow-sm);
-  transition:
-    background-color var(--transition-base),
-    transform var(--transition-base);
+  background-color: #1e4078;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(26, 58, 107, 0.18);
+  transition: background-color 0.25s ease, transform 0.25s ease;
 }
 
 .arrow:hover {
-  background-color: var(--color-accent);
-  color: var(--color-primary);
+  background-color: #f5a623;
+  color: #1e4078;
   transform: scale(1.08);
 }
 

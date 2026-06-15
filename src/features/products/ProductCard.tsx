@@ -15,13 +15,14 @@ export default function ProductCard({ product, active, onActivate }: ProductCard
   return (
     <article
       className={[styles.card, active ? styles.active : ''].filter(Boolean).join(' ')}
+      style={{ backgroundColor: '#26426e', color: '#ffffff' }}
       onMouseEnter={onActivate}
       onFocus={onActivate}
       tabIndex={0}
       aria-label={product.title}
     >
-      <h3 className={styles.title}>{product.title}</h3>
-      <p className={styles.description}>{product.description}</p>
+      <h3 className={styles.title} style={{ color: '#ffffff' }}>{product.title}</h3>
+      <p className={styles.description} style={{ color: 'rgba(255,255,255,0.72)' }}>{product.description}</p>
 
       <ul className={styles.bullets}>
         {product.bullets.map((bullet) => (

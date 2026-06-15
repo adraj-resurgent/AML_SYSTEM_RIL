@@ -27,7 +27,10 @@ export default function HeroSection() {
   };
 
   return (
-    <section className={styles.hero}>
+    <section
+      className={styles.hero}
+      style={{ background: 'linear-gradient(135deg, #172e52 0%, #1e4078 100%)', color: '#ffffff' }}
+    >
       {/* Animated dot-grid background */}
       <div className={styles.dotGrid} aria-hidden="true" />
 

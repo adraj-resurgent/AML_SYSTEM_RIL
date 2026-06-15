@@ -4,6 +4,8 @@ import { jwtVerify } from 'jose';
 import pool from '@/lib/db';
 import DashboardNav from '@/components/navbar/DashboardNav';
 
+export const dynamic = 'force-dynamic';
+
 const SECRET = new TextEncoder().encode(process.env.JWT_SECRET!);
 
 /**

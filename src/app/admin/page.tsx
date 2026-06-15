@@ -5,6 +5,8 @@ import pool from '@/lib/db';
 import AdminPanel, { type User } from './AdminPanel';
 import LogoutButton from '@/app/(dashboard)/dashboard/LogoutButton';
 
+export const dynamic = 'force-dynamic';
+
 const SECRET = new TextEncoder().encode(process.env.JWT_SECRET!);
 
 export default async function AdminPage() {

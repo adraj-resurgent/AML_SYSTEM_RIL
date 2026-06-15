@@ -1,10 +1,8 @@
 import Navbar from '@/components/navbar/Navbar';
 import Footer from '@/components/footer/Footer';
 
-/**
- * Marketing layout — wraps homepage, login, pricing, contact-us.
- * Injects the public-facing Navbar and Footer around page content.
- */
+export const dynamic = 'force-dynamic';
+
 export default function MarketingLayout({
   children,
 }: {

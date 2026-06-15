@@ -1,0 +1,87 @@
+.section {
+  background-color: var(--color-white);
+  padding: 88px 0;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+  padding: 0 24px;
+}
+
+.heading {
+  font-size: 38px;
+  color: var(--color-primary);
+}
+
+/* ---------- Carousel ---------- */
+.carouselWrap {
+  position: relative;
+  max-width: calc(var(--max-width) + 96px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 24px;
+}
+
+.track {
+  display: flex;
+  gap: 28px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 16px 4px 24px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent) transparent;
+}
+
+.track::-webkit-scrollbar {
+  height: 8px;
+}
+.track::-webkit-scrollbar-thumb {
+  background-color: var(--color-accent);
+  border-radius: 4px;
+}
+.track::-webkit-scrollbar-track {
+  background-color: var(--color-bg-light);
+  border-radius: 4px;
+}
+
+.arrow {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+  transition:
+    background-color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.arrow:hover {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  transform: scale(1.08);
+}
+
+@media (max-width: 768px) {
+  .heading {
+    font-size: 30px;
+  }
+  .arrow {
+    display: none;
+  }
+}

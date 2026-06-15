@@ -1,0 +1,168 @@
+﻿.hero {
+  position: relative;
+  background: linear-gradient(135deg, var(--color-bg-hero) 0%, var(--color-primary) 100%);
+  color: var(--color-white);
+  padding: calc(var(--navbar-height) + 64px) 0 96px;
+  overflow: hidden;
+}
+
+/* Animated dot-grid background */
+.dotGrid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+  animation: gridPulse 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+  gap: 32px;
+  animation: fadeInUp 0.8s ease both;
+}
+
+/* ---------- Left content ---------- */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.label {
+  align-self: flex-start;
+  background-color: rgba(212, 144, 10, 0.15);
+  color: var(--color-accent);
+  border: 1px solid rgba(212, 144, 10, 0.4);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.title {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--color-white);
+}
+
+.accent {
+  color: var(--color-accent);
+}
+
+.subtext {
+  font-size: 18px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 620px;
+}
+
+/* ---------- Search bar ---------- */
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--color-white);
+  border-radius: 999px;
+  padding: 6px 6px 6px 22px;
+  max-width: 520px;
+  box-shadow: var(--shadow-md);
+}
+
+.searchInput {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  color: var(--color-text-dark);
+  background: transparent;
+  padding: 12px 0;
+}
+
+.searchInput::placeholder {
+  color: var(--color-text-muted);
+}
+
+.scanButton {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  transition:
+    background-color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.scanButton:hover {
+  background-color: var(--color-accent-dark);
+  transform: scale(1.03);
+}
+
+/* ---------- Right visual ---------- */
+.visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Animations ---------- */
+@keyframes gridPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .label {
+    align-self: center;
+  }
+  .subtext {
+    margin: 0 auto;
+  }
+  .searchBar {
+    margin: 0 auto;
+  }
+  .visual {
+    margin-top: 32px;
+    order: -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: 34px;
+  }
+  .subtext {
+    font-size: 16px;
+  }
+}

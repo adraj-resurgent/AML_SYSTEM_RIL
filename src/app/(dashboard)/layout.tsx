@@ -25,7 +25,7 @@ export default async function DashboardLayout({
   children: React.ReactNode;
 }) {
   // ── Auth check ──────────────────────────────────────────────
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const token = cookieStore.get('token')?.value;
 
   if (!token) redirect('/login');

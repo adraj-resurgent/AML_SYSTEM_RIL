@@ -27,6 +27,14 @@ export function useIntersectionObserver<T extends HTMLElement = HTMLDivElement>(
     const element = ref.current;
     if (!element) return;
 
+    // Immediately visible if already in viewport (IntersectionObserver fires
+    // asynchronously in some environments and misses elements on initial load)
+    const rect = element.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      setIsVisible(true);
+      if (once) return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

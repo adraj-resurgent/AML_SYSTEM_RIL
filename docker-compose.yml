@@ -1,0 +1,13 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: resurgent-india-aml
+    ports:
+      - '3000:3000'
+    environment:
+      - DATABASE_URL=postgresql://neondb_owner:npg_odHY2ylp8CBw@ep-shiny-bird-a7dpotsp.ap-southeast-2.aws.neon.tech/neondb?sslmode=require
+      - JWT_SECRET=resurgent_india_secret_key_2024_minimum_32_chars
+      - NODE_ENV=production
+    restart: unless-stopped

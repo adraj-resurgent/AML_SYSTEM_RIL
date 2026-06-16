@@ -3,6 +3,18 @@ import type { Product } from '@/lib/types';
 /** The five products of the Resurgent India AML/CFT suite. */
 export const products: Product[] = [
   {
+    id: 'credit-risk-analytics',
+    title: 'Credit & Risk Analytics (BRE)',
+    description: 'Business Rules Engine for intelligent credit decisioning and risk scoring.',
+    bullets: [
+      'Configurable rule engine for credit policies',
+      'Real-time risk scoring and decisioning',
+      'Integrated bureau and alternative data',
+      'Portfolio-level risk monitoring',
+      'Regulatory capital computation support',
+    ],
+  },
+  {
     id: 'sanction-screening',
     title: 'Sanction Screening',
     description: 'Comprehensive AML sanction screening powered by 13M+ global records.',
@@ -51,18 +63,6 @@ export const products: Product[] = [
       'Cross-border AML pattern detection',
       'Adverse media integration',
       'Case management with audit trail',
-    ],
-  },
-  {
-    id: 'credit-risk-analytics',
-    title: 'Credit & Risk Analytics (BRE)',
-    description: 'Business Rules Engine for intelligent credit decisioning and risk scoring.',
-    bullets: [
-      'Configurable rule engine for credit policies',
-      'Real-time risk scoring and decisioning',
-      'Integrated bureau and alternative data',
-      'Portfolio-level risk monitoring',
-      'Regulatory capital computation support',
     ],
   },
 ];

@@ -29,21 +29,76 @@ export default function HeroSection() {
   return (
     <section
       className={styles.hero}
-      style={{ background: 'linear-gradient(135deg, #172e52 0%, #1e4078 100%)', color: '#ffffff' }}
+      style={{
+        backgroundColor: '#1A3A6B',
+        width: '100%',
+        height: 'auto',
+        paddingTop: '100px',
+        paddingBottom: '60px',
+        position: 'relative',
+        overflow: 'hidden',
+        color: '#ffffff',
+      }}
     >
-      {/* Animated dot-grid background */}
-      <div className={styles.dotGrid} aria-hidden="true" />
+      {/* Animated dot-grid background — sits behind all content */}
+      <div
+        className={styles.dotGrid}
+        aria-hidden="true"
+        style={{ position: 'absolute', inset: 0, zIndex: 0 }}
+      />
 
-      <div className={styles.inner}>
+      <div className={styles.inner} style={{ position: 'relative', zIndex: 1 }}>
         {/* LEFT */}
-        <div className={styles.content}>
-          <span className={styles.label}>{TAGLINES.heroLabel}</span>
-          <h1 className={styles.title}>
-            AI-Powered{' '}
-            <span className={styles.accent}>Financial Crime Prevention:</span> Sanctions, Money
-            Laundering, Terrorism Financing &amp; Fraud
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '24px',
+            width: '60%',
+            justifyContent: 'center',
+          }}
+        >
+          <span
+            style={{
+              display: 'inline-block',
+              alignSelf: 'flex-start',
+              background: 'rgba(0, 0, 0, 0.35)',
+              border: '1px solid #F5A623',
+              borderRadius: '999px',
+              padding: '6px 16px',
+              fontSize: '13px',
+              color: '#F5A623',
+              marginBottom: '16px',
+            }}
+          >
+            Trusted AML Intelligence for BFSI
+          </span>
+
+          <h1
+            style={{
+              fontSize: 'clamp(2rem, 4vw, 3rem)',
+              lineHeight: '1.2',
+              marginBottom: '20px',
+              fontWeight: '800',
+            }}
+          >
+            <span style={{ color: '#ffffff', fontWeight: '800' }}>AI-Powered </span>
+            <span style={{ color: '#F5A623', fontWeight: '800' }}>
+              Financial Crime Prevention:{' '}
+            </span>
+            <span style={{ color: '#ffffff', fontWeight: '800' }}>
+              Sanctions, Money Laundering, Terrorism Financing &amp; Fraud
+            </span>
           </h1>
-          <p className={styles.subtext}>
+
+          <p
+            style={{
+              color: '#d1d5db',
+              lineHeight: '1.6',
+              fontSize: '16px',
+              marginBottom: '28px',
+            }}
+          >
             Powered by {TAGLINES.dataRecords} proprietary data records from {TAGLINES.dataSources}{' '}
             global sources, Resurgent India&apos;s AML/CFT suite detects, screens, and neutralises
             financial threats in real time. Built for Banks, NBFCs, Insurance, Payment Providers and
@@ -67,7 +122,14 @@ export default function HeroSection() {
         </div>
 
         {/* RIGHT */}
-        <div className={styles.visual}>
+        <div
+          style={{
+            width: '40%',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
           <AnimatedOrbit />
         </div>
       </div>

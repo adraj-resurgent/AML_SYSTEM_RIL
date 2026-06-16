@@ -7,12 +7,14 @@ interface OrbitNode {
   angle: number;
 }
 
+/* Clockwise arrangement (0deg = top):
+   AML ~11 o'clock · Credit & Risk ~2 · Sanctions ~5 · PEP ~7 · Regulatory ~9 */
 const DEFAULT_NODES: OrbitNode[] = [
-  { label: 'Sanctions Screening', angle: 0 },
-  { label: 'PEP Screening', angle: 72 },
-  { label: 'Regulatory Monitoring', angle: 144 },
-  { label: 'AML Screening', angle: 216 },
-  { label: 'Credit & Risk Analytics', angle: 288 },
+  { label: 'AML Screening', angle: 330 },
+  { label: 'Credit & Risk Analytics', angle: 60 },
+  { label: 'Sanctions Screening', angle: 150 },
+  { label: 'PEP Screening', angle: 210 },
+  { label: 'Regulatory Monitoring', angle: 270 },
 ];
 
 interface AnimatedOrbitProps {

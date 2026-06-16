@@ -29,6 +29,7 @@ export default function ProductSection({ items = defaultProducts }: ProductSecti
       id="products"
       ref={sectionRef}
       className={[styles.section, isVisible ? styles.visible : ''].filter(Boolean).join(' ')}
+      style={{ paddingTop: '60px' }}
     >
       <div className={styles.header}>
         <SectionDivider />

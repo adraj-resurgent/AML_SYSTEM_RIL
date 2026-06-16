@@ -62,8 +62,8 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background-color: var(--color-accent);
-  box-shadow: 0 0 12px rgba(212, 144, 10, 0.8);
+  background-color: #f5a623;
+  box-shadow: 0 0 12px rgba(245, 166, 35, 0.8);
   flex-shrink: 0;
 }
 
@@ -101,7 +101,7 @@
   font-family: var(--font-heading);
   font-size: 38px;
   font-weight: 800;
-  color: var(--color-primary);
+  color: #1e4078;
   letter-spacing: 1px;
 }
 

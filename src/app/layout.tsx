@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 
@@ -25,6 +25,17 @@ export const metadata: Metadata = {
   icons: {
     icon: '/resurgent_india.png',
   },
+};
+
+/**
+ * viewport-fit=cover lets env(safe-area-inset-*) resolve on notched iPhones
+ * (used by the login footer padding). No maximum-scale — pinch-zoom stays
+ * enabled for accessibility; inputs use font-size:16px to avoid focus-zoom.
+ */
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
 };
 
 /**

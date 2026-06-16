@@ -141,6 +141,7 @@ export default function LoginPage() {
                   <input
                     id="lp-email"
                     type="email"
+                    inputMode="email"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
                     placeholder="you@company.com"

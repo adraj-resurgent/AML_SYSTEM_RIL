@@ -224,12 +224,16 @@
   border-radius: 10px;
   color: #1E3A5F;
   padding: 13px 16px;
-  font-size: 15px;
+  /* 16px prevents iOS Safari from auto-zooming on focus */
+  font-size: 16px;
   outline: none;
   width: 100%;
   box-sizing: border-box;
   font-family: inherit;
   caret-color: #d4900a;
+  /* strip iOS default chrome (inner shadow / rounded look) — keep our radius */
+  -webkit-appearance: none;
+  appearance: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
@@ -378,6 +382,11 @@
   letter-spacing: 0.3px;
   color: #0a1628;
   cursor: pointer;
+  /* iOS: honour cursor/tap, kill grey tap flash and 300ms delay */
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   background: linear-gradient(135deg, #f5d485 0%, #d4900a 60%, #a67c2e 100%);
   box-shadow:
     0 4px 0 #8b6914,
@@ -446,7 +455,9 @@
   z-index: 100;
   background-color: #ffffff;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
-  padding: 12px 24px;
+  /* clear the iPhone home-indicator / notch safe areas (no-op on other devices) */
+  padding: 12px calc(24px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom))
+    calc(24px + env(safe-area-inset-left));
   text-align: center;
 }
 

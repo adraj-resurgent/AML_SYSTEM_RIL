@@ -30,8 +30,12 @@ const HOVER_GLOW = `
 export default function ProductCard({ product }: ProductCardProps) {
   const [hovered, setHovered] = useState(false);
 
+  const lift = hovered ? 'translateY(-12px) scale(1.04)' : 'translateY(0) scale(1)';
+
   const cardStyle: React.CSSProperties = {
-    height: 510,
+    // minHeight (not fixed height) so narrower mobile cards grow instead of
+    // clipping content; align-items:stretch on the track keeps them uniform.
+    minHeight: 510,
     boxSizing: 'border-box',
     scrollSnapAlign: 'start',
     display: 'flex',
@@ -42,8 +46,10 @@ export default function ProductCard({ product }: ProductCardProps) {
     padding: '28px',
     cursor: 'pointer',
     outline: 'none',
+    WebkitTransition: '-webkit-transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease',
     transition: 'transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease',
-    transform: hovered ? 'translateY(-12px) scale(1.04)' : 'translateY(0) scale(1)',
+    WebkitTransform: lift,
+    transform: lift,
     border: hovered ? '2px solid rgba(56, 189, 248, 0.8)' : '2px solid transparent',
     boxShadow: hovered ? HOVER_GLOW : '0 4px 20px rgba(0,0,0,0.08)',
   };

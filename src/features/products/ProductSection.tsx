@@ -24,6 +24,8 @@ const arrowStyle: React.CSSProperties = {
   color: '#FFFFFF',
   fontSize: '18px',
   flexShrink: 0,
+  touchAction: 'manipulation',
+  WebkitTapHighlightColor: 'transparent',
   transition: 'background-color 0.2s ease',
 };
 
@@ -91,8 +93,11 @@ export default function ProductSection({ items = defaultProducts }: ProductSecti
             flexDirection: 'row',
             gap: '24px',
             overflowX: 'auto',
+            overflowY: 'visible',
+            WebkitOverflowScrolling: 'touch',
             scrollBehavior: 'smooth',
-            padding: '20px 10px',
+            // extra top/bottom room so the hover-lift + glow isn't clipped on iOS
+            padding: '30px 10px 50px',
             alignItems: 'stretch',
           }}
         >

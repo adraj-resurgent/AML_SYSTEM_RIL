@@ -1,6 +1,6 @@
 ﻿.hero {
   position: relative;
-  background-color: #1a3a6b;
+  background-color: #1E3A5F;
   color: #ffffff;
   padding-bottom: 96px;
   overflow: hidden;
@@ -27,6 +27,23 @@
   align-items: center;
   gap: 32px;
   animation: fadeInUp 0.8s ease both;
+}
+
+/* Left/right columns — widths extracted from inline styles so media
+   queries can collapse them to full width on tablet/mobile. */
+.heroLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 60%;
+  justify-content: center;
+}
+
+.heroRight {
+  width: 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* ---------- Left content ---------- */
@@ -93,7 +110,7 @@
 
 .scanButton {
   background-color: #d4900a;
-  color: #1e4078;
+  color: #1E3A5F;
   font-weight: 700;
   font-size: 15px;
   padding: 12px 28px;
@@ -143,6 +160,16 @@
     flex-direction: column;
     text-align: center;
   }
+  .heroLeft {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+  .heroRight {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+  }
   .label {
     align-self: center;
   }
@@ -164,5 +191,11 @@
   }
   .subtext {
     font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroRight {
+    max-width: 300px;
   }
 }

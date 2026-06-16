@@ -10,7 +10,7 @@ export default function ComplianceBanner() {
     <section
       ref={sectionRef}
       className={[styles.section, isVisible ? styles.visible : ''].filter(Boolean).join(' ')}
-      style={{ backgroundColor: '#1e4078', color: '#ffffff' }}
+      style={{ backgroundColor: '#1E3A5F', color: '#ffffff' }}
     >
       <div className={styles.container}>
         {/* LEFT â€” illustration (inline SVG) */}

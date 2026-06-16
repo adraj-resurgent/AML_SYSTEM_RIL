@@ -1,80 +1,80 @@
 'use client';
 
-import Button from '@/components/ui/Button/Button';
+import { useState } from 'react';
+import Link from 'next/link';
 import type { Product } from '@/lib/types';
+import styles from './ProductCard.module.css';
 
 interface ProductCardProps {
   product: Product;
-  active: boolean;
-  onActivate: () => void;
 }
 
 /**
- * Colors and the 3D lift + corner-glow effect are applied as inline styles
- * (not CSS classes/variables) so they survive the Next.js 16 Turbopack
- * production build on Render, which drops `var(--…)` references and was
- * stripping the active-card styling on deploy.
+ * Product card. Every card looks identical by default (white background); the
+ * only visual change is on hover — a 3D lift with a sky-blue glow on all four
+ * edges. All styling is inline so it survives the Turbopack production build.
  */
-const ACCENT = '#f5a623'; // amber — active card background, inactive accents
-const NAVY = '#1a2a4a'; // inactive card background
-const WHITE = '#ffffff';
+const AMBER = '#F5A623';
+const AMBER_DARK = '#E09612';
+const DEEP_NAVY = '#0F2044';
+const TEXT_GRAY = '#374151';
 
-const ACTIVE_GLOW =
-  '0 0 25px 6px rgba(245, 166, 35, 0.55), 0 0 10px 2px rgba(245, 166, 35, 0.35)';
+const HOVER_GLOW = `
+  0 0 8px 2px rgba(56, 189, 248, 0.6),
+  0 -4px 12px 2px rgba(56, 189, 248, 0.5),
+  0 4px 12px 2px rgba(56, 189, 248, 0.5),
+  -4px 0 12px 2px rgba(56, 189, 248, 0.5),
+  4px 0 12px 2px rgba(56, 189, 248, 0.5)
+`;
 
-/** A single product card. Becomes "active" on hover/focus → amber, lifted, glowing. */
-export default function ProductCard({ product, active, onActivate }: ProductCardProps) {
+export default function ProductCard({ product }: ProductCardProps) {
+  const [hovered, setHovered] = useState(false);
+
   const cardStyle: React.CSSProperties = {
-    flex: '0 0 340px',
-    width: 340,
     height: 510,
     boxSizing: 'border-box',
     scrollSnapAlign: 'start',
     display: 'flex',
     flexDirection: 'column',
-    borderRadius: 24,
-    padding: '32px 28px',
-    color: WHITE,
-    backgroundColor: active ? ACCENT : NAVY,
-    transform: active ? 'translateY(-10px) scale(1.04)' : 'translateY(0) scale(1)',
-    boxShadow: active ? ACTIVE_GLOW : '0 8px 24px rgba(13, 27, 53, 0.18)',
-    transition:
-      'transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, color 0.3s ease',
-    outline: 'none',
+    justifyContent: 'space-between',
+    backgroundColor: '#F0F2F5',
+    borderRadius: '16px',
+    padding: '28px',
     cursor: 'pointer',
-  };
-
-  const checkStyle: React.CSSProperties = {
-    flexShrink: 0,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: 22,
-    height: 22,
-    borderRadius: '50%',
-    marginTop: 1,
-    backgroundColor: active ? 'rgba(255, 255, 255, 0.22)' : 'rgba(245, 166, 35, 0.18)',
-    color: active ? WHITE : ACCENT,
-    transition: 'background-color 0.3s ease, color 0.3s ease',
+    outline: 'none',
+    transition: 'transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease',
+    transform: hovered ? 'translateY(-12px) scale(1.04)' : 'translateY(0) scale(1)',
+    border: hovered ? '2px solid rgba(56, 189, 248, 0.8)' : '2px solid transparent',
+    boxShadow: hovered ? HOVER_GLOW : '0 4px 20px rgba(0,0,0,0.08)',
   };
 
   return (
     <article
+      className={styles.card}
       style={cardStyle}
-      onMouseEnter={onActivate}
-      onFocus={onActivate}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setHovered(true)}
+      onBlur={() => setHovered(false)}
       tabIndex={0}
       aria-label={product.title}
     >
-      <h3 style={{ fontSize: 22, fontWeight: 700, marginBottom: 12, color: WHITE }}>
+      <h3
+        style={{
+          fontSize: 'clamp(1.1rem, 2vw, 1.3rem)',
+          fontWeight: '800',
+          marginBottom: 12,
+          color: DEEP_NAVY,
+        }}
+      >
         {product.title}
       </h3>
       <p
         style={{
-          fontSize: 15,
-          lineHeight: 1.55,
-          marginBottom: 22,
-          color: 'rgba(255, 255, 255, 0.85)',
+          fontSize: '14px',
+          lineHeight: '1.6',
+          marginBottom: '16px',
+          color: TEXT_GRAY,
         }}
       >
         {product.description}
@@ -84,9 +84,8 @@ export default function ProductCard({ product, active, onActivate }: ProductCard
         style={{
           display: 'flex',
           flexDirection: 'column',
-          gap: 13,
           flex: 1,
-          marginBottom: 22,
+          marginBottom: 8,
           listStyle: 'none',
           padding: 0,
         }}
@@ -96,15 +95,32 @@ export default function ProductCard({ product, active, onActivate }: ProductCard
             key={bullet}
             style={{
               display: 'flex',
+              flexDirection: 'row',
               alignItems: 'flex-start',
-              gap: 12,
-              fontSize: 14,
-              lineHeight: 1.4,
-              color: 'rgba(255, 255, 255, 0.92)',
+              gap: '10px',
+              marginBottom: '10px',
+              fontSize: '14px',
+              lineHeight: '1.5',
+              color: TEXT_GRAY,
             }}
           >
-            <span style={checkStyle} aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="3">
+            <span
+              style={{
+                backgroundColor: AMBER,
+                borderRadius: '50%',
+                width: '20px',
+                height: '20px',
+                minWidth: '20px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+                color: '#FFFFFF',
+                marginTop: 1,
+              }}
+              aria-hidden="true"
+            >
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="3">
                 <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </span>
@@ -113,11 +129,36 @@ export default function ProductCard({ product, active, onActivate }: ProductCard
         ))}
       </ul>
 
-      <div style={{ marginTop: 'auto' }}>
-        <Button href="/contact-us" variant={active ? 'dark' : 'outline'} fullWidth>
-          Request Demo
-        </Button>
-      </div>
+      <Link
+        href="/contact-us"
+        style={{
+          backgroundColor: AMBER,
+          color: DEEP_NAVY,
+          border: 'none',
+          padding: '12px 24px',
+          borderRadius: '8px',
+          fontWeight: '700',
+          fontSize: '15px',
+          cursor: 'pointer',
+          width: '100%',
+          marginTop: '20px',
+          transition: 'all 0.2s ease',
+          display: 'block',
+          textAlign: 'center',
+          textDecoration: 'none',
+          boxSizing: 'border-box',
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.backgroundColor = AMBER_DARK;
+          e.currentTarget.style.color = '#FFFFFF';
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.backgroundColor = AMBER;
+          e.currentTarget.style.color = DEEP_NAVY;
+        }}
+      >
+        Request Demo
+      </Link>
     </article>
   );
 }

@@ -20,7 +20,7 @@
 
 .heading {
   font-size: 38px;
-  color: #1e4078;
+  color: #1E3A5F;
 }
 
 /* ---------- Carousel ---------- */
@@ -65,7 +65,7 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background-color: #1e4078;
+  background-color: #1E3A5F;
   color: #ffffff;
   box-shadow: 0 2px 8px rgba(26, 58, 107, 0.18);
   transition: background-color 0.25s ease, transform 0.25s ease;
@@ -73,7 +73,7 @@
 
 .arrow:hover {
   background-color: #f5a623;
-  color: #1e4078;
+  color: #1E3A5F;
   transform: scale(1.08);
 }
 

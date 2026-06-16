@@ -300,7 +300,7 @@ export default function AdminPanel({ users }: Props) {
           box-shadow:0 4px 16px rgba(30,64,120,0.06);
         }
         .ap-section-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
-        .ap-section-title { font-size:18px; font-weight:800; color:#1e4078; margin:0 0 20px; }
+        .ap-section-title { font-size:18px; font-weight:800; color:#1E3A5F; margin:0 0 20px; }
         .ap-section-header .ap-section-title { margin:0; }
         .ap-create-form {
           display:grid; grid-template-columns:1fr 1fr 1fr 1fr 80px 80px auto;
@@ -323,7 +323,7 @@ export default function AdminPanel({ users }: Props) {
         .ap-label { font-size:11px; font-weight:600; color:#374151; text-transform:uppercase; letter-spacing:0.8px; }
         .ap-input {
           background:#f8fafc; border:1.5px solid #d1dce8; border-radius:8px;
-          color:#1e4078; padding:10px 12px; font-size:14px;
+          color:#1E3A5F; padding:10px 12px; font-size:14px;
           outline:none; font-family:inherit; box-sizing:border-box; width:100%;
           transition:border-color 0.2s;
         }
@@ -352,7 +352,7 @@ export default function AdminPanel({ users }: Props) {
         .ap-table td { padding:14px 16px; border-bottom:1px solid #f0f4fa; vertical-align:middle; }
         .ap-table tbody tr:hover { background:#fafbff; }
         .ap-row--inactive { opacity:0.55; }
-        .ap-cell-name  { font-weight:600; color:#1e4078; }
+        .ap-cell-name  { font-weight:600; color:#1E3A5F; }
         .ap-cell-email { font-size:12px; color:#6b7280; margin-top:2px; }
         .ap-cell-muted { color:#9ca3af; font-size:13px; }
         .ap-expired    { color:#b91c1c; font-size:13px; }

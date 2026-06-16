@@ -1,6 +1,6 @@
 .section {
   position: relative;
-  background-color: #1e4078;
+  background-color: #1E3A5F;
   color: #ffffff;
   /* Diagonal slant top edge */
   clip-path: polygon(0 60px, 100% 0, 100% 100%, 0 100%);

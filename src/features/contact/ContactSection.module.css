@@ -42,7 +42,7 @@
   font-size: 56px;
   font-weight: 800;
   line-height: 1.15;
-  color: #1e4078;
+  color: #1E3A5F;
   text-align: center;
   margin: 0 0 20px;
 }
@@ -77,7 +77,7 @@
   padding: 10px 20px;
   font-size: 14px;
   font-weight: 700;
-  color: #1e4078;
+  color: #1E3A5F;
 }
 
 .trustBadgeIcon {
@@ -129,7 +129,7 @@
 .splitLeft {
   flex: 0 0 42%;
   align-self: stretch;
-  background: linear-gradient(135deg, #172e52 0%, #1e4078 100%);
+  background: linear-gradient(135deg, #172e52 0%, #1E3A5F 100%);
   padding: 56px 48px;
   display: flex;
   flex-direction: column;
@@ -361,7 +361,7 @@
 }
 
 .csFormTitle {
-  color: #1e4078;
+  color: #1E3A5F;
   font-size: 22px;
   font-weight: 800;
   margin: 0 0 4px;
@@ -420,7 +420,7 @@
   background-color: #f8fafc;
   border: 1.5px solid #d1dce8;
   border-radius: 8px;
-  color: #1e4078;
+  color: #1E3A5F;
   padding: 11px 14px;
   font-size: 14px;
   width: 100%;
@@ -456,7 +456,7 @@
 
 .csFormSelect option {
   background-color: #ffffff;
-  color: #1e4078;
+  color: #1E3A5F;
 }
 
 /* Textarea group — grows to fill remaining height */
@@ -568,7 +568,7 @@
 }
 
 .csSuccessTitle {
-  color: #1e4078;
+  color: #1E3A5F;
   font-size: 22px;
   font-weight: 700;
   margin: 20px 0 0;
@@ -610,7 +610,7 @@
 .mapHeading {
   font-size: 28px;
   font-weight: 800;
-  color: #1e4078;
+  color: #1E3A5F;
   text-align: center;
   margin: 0 0 28px;
 }

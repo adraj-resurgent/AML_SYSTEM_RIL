@@ -101,7 +101,7 @@
   font-family: var(--font-heading);
   font-size: 38px;
   font-weight: 800;
-  color: #1e4078;
+  color: #1E3A5F;
   letter-spacing: 1px;
 }
 
@@ -140,10 +140,26 @@
   }
 }
 
+@media (max-width: 1024px) {
+  .orbit {
+    width: 400px;
+    height: 400px;
+    transform: scale(0.92);
+  }
+}
+
 @media (max-width: 768px) {
   .orbit {
     width: 340px;
     height: 340px;
     transform: scale(0.82);
+  }
+}
+
+@media (max-width: 480px) {
+  .orbit {
+    width: 300px;
+    height: 300px;
+    transform: scale(0.68);
   }
 }

@@ -49,7 +49,7 @@
 .demoLeft {
   flex: 0 0 42%;
   align-self: stretch;
-  background: linear-gradient(135deg, #172e52 0%, #1e4078 100%);
+  background: linear-gradient(135deg, #172e52 0%, #1E3A5F 100%);
   padding: 56px 48px;
   display: flex;
   flex-direction: column;
@@ -303,7 +303,7 @@
 }
 
 .formTitle {
-  color: #1e4078;
+  color: #1E3A5F;
   font-size: 22px;
   font-weight: 800;
   margin: 0 0 4px;
@@ -364,7 +364,7 @@
   background-color: #f8fafc;
   border: 1.5px solid #d1dce8;
   border-radius: 8px;
-  color: #1e4078;
+  color: #1E3A5F;
   padding: 11px 14px;
   font-size: 14px;
   width: 100%;
@@ -400,7 +400,7 @@
 
 .formSelect option {
   background-color: #ffffff;
-  color: #1e4078;
+  color: #1E3A5F;
 }
 
 .formTextarea {
@@ -513,7 +513,7 @@
 }
 
 .successTitle {
-  color: #1e4078;
+  color: #1E3A5F;
   font-size: 22px;
   font-weight: 700;
   margin: 20px 0 0;

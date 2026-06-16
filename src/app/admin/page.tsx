@@ -69,7 +69,7 @@ export default async function AdminPage() {
       <style>{`
         .adm-page { min-height: 80vh; background: #f0f4fa; }
         .adm-header {
-          background: linear-gradient(135deg,#172e52 0%,#1e4078 100%);
+          background: linear-gradient(135deg,#172e52 0%,#1E3A5F 100%);
           padding: 0 40px;
         }
         .adm-header-inner {

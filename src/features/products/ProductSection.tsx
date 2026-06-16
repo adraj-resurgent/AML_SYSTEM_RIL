@@ -1,7 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import SectionDivider from '@/components/ui/SectionDivider/SectionDivider';
+import { useRef } from 'react';
 import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
 import type { Product } from '@/lib/types';
 import ProductCard from './ProductCard';
@@ -12,15 +11,40 @@ interface ProductSectionProps {
   items?: Product[];
 }
 
+const arrowStyle: React.CSSProperties = {
+  backgroundColor: '#1E3A5F',
+  border: 'none',
+  borderRadius: '50%',
+  width: '44px',
+  height: '44px',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  cursor: 'pointer',
+  color: '#FFFFFF',
+  fontSize: '18px',
+  flexShrink: 0,
+  transition: 'background-color 0.2s ease',
+};
+
+const handleArrowEnter = (e: React.MouseEvent<HTMLButtonElement>) => {
+  e.currentTarget.style.backgroundColor = '#F5A623';
+  e.currentTarget.style.color = '#0F2044';
+};
+
+const handleArrowLeave = (e: React.MouseEvent<HTMLButtonElement>) => {
+  e.currentTarget.style.backgroundColor = '#1E3A5F';
+  e.currentTarget.style.color = '#FFFFFF';
+};
+
 export default function ProductSection({ items = defaultProducts }: ProductSectionProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [activeId, setActiveId] = useState<string>(items[0]?.id ?? '');
   const [sectionRef, isVisible] = useIntersectionObserver<HTMLElement>();
 
   const scrollBy = (direction: 'left' | 'right') => {
     const el = scrollRef.current;
     if (!el) return;
-    const amount = 388; // card width + gap
+    const amount = 344; // card width (320) + gap (24)
     el.scrollBy({ left: direction === 'left' ? -amount : amount, behavior: 'smooth' });
   };
 
@@ -29,17 +53,29 @@ export default function ProductSection({ items = defaultProducts }: ProductSecti
       id="products"
       ref={sectionRef}
       className={[styles.section, isVisible ? styles.visible : ''].filter(Boolean).join(' ')}
-      style={{ paddingTop: '60px' }}
+      style={{ paddingTop: '40px', paddingBottom: '60px' }}
     >
-      <div className={styles.header}>
-        <SectionDivider />
-        <h2 className={styles.heading}>Our Products</h2>
+      <div className={styles.header} style={{ marginBottom: 0 }}>
+        <div
+          aria-hidden="true"
+          style={{
+            width: '60px',
+            height: '3px',
+            backgroundColor: '#F5A623',
+            margin: '0 auto 16px auto',
+          }}
+        />
+        <h2 className={styles.heading} style={{ marginBottom: '40px', textAlign: 'center' }}>
+          Our Products
+        </h2>
       </div>
 
       <div className={styles.carouselWrap}>
         <button
-          className={[styles.arrow, styles.arrowLeft].join(' ')}
+          style={arrowStyle}
           onClick={() => scrollBy('left')}
+          onMouseEnter={handleArrowEnter}
+          onMouseLeave={handleArrowLeave}
           aria-label="Scroll products left"
         >
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -47,20 +83,29 @@ export default function ProductSection({ items = defaultProducts }: ProductSecti
           </svg>
         </button>
 
-        <div className={styles.track} ref={scrollRef}>
+        <div
+          className={styles.track}
+          ref={scrollRef}
+          style={{
+            display: 'flex',
+            flexDirection: 'row',
+            gap: '24px',
+            overflowX: 'auto',
+            scrollBehavior: 'smooth',
+            padding: '20px 10px',
+            alignItems: 'stretch',
+          }}
+        >
           {items.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              active={activeId === product.id}
-              onActivate={() => setActiveId(product.id)}
-            />
+            <ProductCard key={product.id} product={product} />
           ))}
         </div>
 
         <button
-          className={[styles.arrow, styles.arrowRight].join(' ')}
+          style={arrowStyle}
           onClick={() => scrollBy('right')}
+          onMouseEnter={handleArrowEnter}
+          onMouseLeave={handleArrowLeave}
           aria-label="Scroll products right"
         >
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5">

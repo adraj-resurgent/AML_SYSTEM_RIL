@@ -30,7 +30,7 @@ export default function HeroSection() {
     <section
       className={styles.hero}
       style={{
-        backgroundColor: '#1A3A6B',
+        backgroundColor: '#1E3A5F',
         width: '100%',
         height: 'auto',
         paddingTop: '100px',
@@ -49,15 +49,7 @@ export default function HeroSection() {
 
       <div className={styles.inner} style={{ position: 'relative', zIndex: 1 }}>
         {/* LEFT */}
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '24px',
-            width: '60%',
-            justifyContent: 'center',
-          }}
-        >
+        <div className={styles.heroLeft}>
           <span
             style={{
               display: 'inline-block',
@@ -122,14 +114,7 @@ export default function HeroSection() {
         </div>
 
         {/* RIGHT */}
-        <div
-          style={{
-            width: '40%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
+        <div className={styles.heroRight}>
           <AnimatedOrbit />
         </div>
       </div>

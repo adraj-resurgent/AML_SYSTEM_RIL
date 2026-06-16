@@ -19,7 +19,7 @@ export const TAGLINES = {
 } as const;
 
 export const BRAND_COLORS = {
-  primary: '#1E4078',
+  primary: '#1E3A5F',
   accent: '#D4900A',
   white: '#FFFFFF',
   bgLight: '#F7F8FA',

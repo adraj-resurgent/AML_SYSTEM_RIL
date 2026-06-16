@@ -13,7 +13,7 @@ import type { ButtonVariant } from '@/lib/types';
 const COLORS = {
   accent: '#f5a623',
   accentDark: '#d98e1a',
-  navy: '#1e4078',
+  navy: '#1E3A5F',
   navyDark: '#172e52',
   white: '#ffffff',
 };

@@ -554,6 +554,38 @@
   .resultsSummaryRight { width: 100%; justify-content: space-between; }
 }
 
+.stickyRight {
+  position: sticky;
+  right: 0;
+  background: inherit;
+}
+
+.viewBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #1a2340;
+  background: #f8f9fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.viewBtn:hover {
+  background: #e5e7eb;
+  border-color: #d1d5db;
+}
+
+.viewBtnDisabled {
+  opacity: 0.35;
+  pointer-events: none;
+  cursor: default;
+}
+
 /* ============================================================
    BASIC SCREENING TAB — tab bar, search, PDF viewer, states
    ============================================================ */

@@ -132,18 +132,33 @@ const PAGE_SIZE = 10;
 
 /* ─── Component ─────────────────────────────────────────────── */
 export default function ScreeningClient() {
-  const [paletteOpen, setPaletteOpen] = useState(false);
-  const [query,       setQuery]       = useState('');
-  const [isLoading,   setIsLoading]   = useState(false);
-  const [rawResults,  setRawResults]  = useState<any>(null);
-  const [queryUsed,   setQueryUsed]   = useState('');   // query that produced current results
-  const [error,       setError]       = useState(false);
-  const [activeView,  setActiveView]  = useState<'inbox' | 'results'>('inbox');
-  const [history,     setHistory]     = useState<HistoryEntry[]>([]);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [mounted,     setMounted]     = useState(false);
+  const [paletteOpen,    setPaletteOpen]    = useState(false);
+  const [query,          setQuery]          = useState('');
+  const [isLoading,      setIsLoading]      = useState(false);
+  const [rawResults,     setRawResults]     = useState<any>(null);
+  const [queryUsed,      setQueryUsed]      = useState('');   // query that produced current results
+  const [error,          setError]          = useState(false);
+  const [activeView,     setActiveView]     = useState<'inbox' | 'results'>('inbox');
+  const [history,        setHistory]        = useState<HistoryEntry[]>([]);
+  const [currentPage,    setCurrentPage]    = useState(1);
+  const [mounted,        setMounted]        = useState(false);
+  const [isDownloading,  setIsDownloading]  = useState(false);
+  const [downloadError,  setDownloadError]  = useState<string | null>(null);
+  const [downloadStatus, setDownloadStatus] = useState<string | null>(null);
+
+  const [activeTab,      setActiveTab]      = useState<'basic' | 'entity'>('basic');
+
+  // Basic Screening state
+  const [bsQuery,        setBsQuery]        = useState('');
+  const [bsStatus,       setBsStatus]       = useState<'idle' | 'loading' | 'success' | 'error' | 'not-found'>('idle');
+  const [bsPdfUrl,       setBsPdfUrl]       = useState<string | null>(null);
+  const [bsCompany,      setBsCompany]      = useState('');
+  const [bsErrMsg,       setBsErrMsg]       = useState<string | null>(null);
+  const [bsValidation,   setBsValidation]   = useState<string | null>(null);
 
   const inputRef = useRef<HTMLInputElement>(null);
+  const bsAbortRef    = useRef<AbortController | null>(null);
+  const bsObjectUrlRef = useRef<string | null>(null);
 
   /* ── On mount ── */
   useEffect(() => {
@@ -155,6 +170,8 @@ export default function ScreeningClient() {
     return () => {
       if (f) f.style.display = '';
       document.body.style.background = '';
+      bsAbortRef.current?.abort();
+      if (bsObjectUrlRef.current) URL.revokeObjectURL(bsObjectUrlRef.current);
     };
   }, []);
 
@@ -180,6 +197,92 @@ export default function ScreeningClient() {
   const prefillAndOpen = (name: string) => {
     setQuery(name);
     openPalette();
+  };
+
+  /* ── Basic Screening search ── */
+  const handleBsSearch = async () => {
+    const name = bsQuery.trim();
+    if (!name) {
+      setBsValidation('Please enter an organisation name');
+      return;
+    }
+    setBsValidation(null);
+
+    // Abort any in-flight request and revoke previous object URL
+    bsAbortRef.current?.abort();
+    const controller = new AbortController();
+    bsAbortRef.current = controller;
+
+    if (bsObjectUrlRef.current) {
+      URL.revokeObjectURL(bsObjectUrlRef.current);
+      bsObjectUrlRef.current = null;
+      setBsPdfUrl(null);
+    }
+
+    setBsStatus('loading');
+    setBsErrMsg(null);
+
+    try {
+      const res = await fetch('/api/basic-screening', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ company_name: name }),
+        signal: controller.signal,
+      });
+
+      const ct = res.headers.get('content-type') ?? '';
+
+      if (!res.ok) {
+        if (res.status === 404) {
+          setBsCompany(name);
+          setBsStatus('not-found');
+          return;
+        }
+        let msg = `Request failed (${res.status})`;
+        if (ct.includes('application/json')) {
+          const errBody = await res.json().catch(() => null);
+          if (errBody?.error) msg = errBody.error;
+        }
+        setBsErrMsg(msg);
+        setBsStatus('error');
+        return;
+      }
+
+      if (!ct.includes('application/pdf')) {
+        setBsErrMsg('Unexpected response from report API.');
+        setBsStatus('error');
+        return;
+      }
+
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      bsObjectUrlRef.current = url;
+      setBsPdfUrl(url);
+      setBsCompany(name);
+      setBsStatus('success');
+    } catch (err: unknown) {
+      if (err instanceof Error && err.name === 'AbortError') return;
+      console.error('Basic screening error:', err);
+      setBsErrMsg('Network error — please try again.');
+      setBsStatus('error');
+    }
+  };
+
+  /* ── Basic Screening download ── */
+  const handleBsDownload = () => {
+    if (!bsPdfUrl) return;
+    const safe = bsCompany
+      .replace(/[^a-zA-Z0-9]/g, '-')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '');
+    const date = new Date().toISOString().slice(0, 10);
+    const filename = `Basic-Screening-${safe}-${date}.pdf`;
+    const a = document.createElement('a');
+    a.href = bsPdfUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   };
 
   /* ── Search ── */
@@ -244,6 +347,89 @@ export default function ScreeningClient() {
   /* ── Back to inbox ── */
   const backToInbox = () => setActiveView('inbox');
 
+  /* ── Download report (async: submit → poll → download) ── */
+  const handleDownloadReport = async () => {
+    if (!norm || isDownloading) return;
+    setIsDownloading(true);
+    setDownloadError(null);
+    setDownloadStatus('Submitting…');
+
+    try {
+      // Step 1: Submit job
+      const submitRes = await fetch('/api/sanction-report', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ company_name: norm.queriedName }),
+      });
+      if (!submitRes.ok) {
+        const msg = await submitRes.json().then((d: any) => d?.error).catch(() => null);
+        setDownloadError(msg ?? `Failed to submit report job (${submitRes.status}).`);
+        return;
+      }
+      const { job_token } = await submitRes.json();
+
+      // Step 2: Poll status every 10 seconds (up to 10 minutes)
+      const MAX_WAIT_MS = 10 * 60 * 1000;
+      const POLL_MS = 10_000;
+      const startedAt = Date.now();
+
+      while (Date.now() - startedAt < MAX_WAIT_MS) {
+        await new Promise(r => setTimeout(r, POLL_MS));
+        const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+        const mins = Math.floor(elapsed / 60);
+        const secs = elapsed % 60;
+        const elapsedLabel = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
+        setDownloadStatus(`Generating report… (${elapsedLabel})`);
+
+        const statusRes = await fetch(`/api/sanction-report/status?job_token=${encodeURIComponent(job_token)}`);
+        if (!statusRes.ok) {
+          setDownloadError('Status check failed. Please try again.');
+          return;
+        }
+        const statusData = await statusRes.json();
+        const status = (statusData.status ?? '').toLowerCase();
+
+        if (status === 'failed' || status === 'error') {
+          setDownloadError('Report generation failed on server.');
+          return;
+        }
+        if (status === 'completed' || status === 'ready' || status === 'done') {
+          break;
+        }
+      }
+
+      // Step 3: Fetch blob and auto-download — page stays open
+      setDownloadStatus('Downloading…');
+      const safeCompany = norm.queriedName.replace(/[^a-zA-Z0-9_-]/g, '_');
+      const downloadRes = await fetch(
+        `/api/sanction-report/download?job_token=${encodeURIComponent(job_token)}&company_name=${encodeURIComponent(safeCompany)}`
+      );
+      if (!downloadRes.ok) {
+        const msg = await downloadRes.json().then((d: any) => d?.error).catch(() => null);
+        setDownloadError(msg ?? 'Failed to download the report.');
+        return;
+      }
+      const blob = await downloadRes.blob();
+      const disposition = downloadRes.headers.get('Content-Disposition') ?? '';
+      const filenameMatch = disposition.match(/filename[^;=\n]*=\s*["']?([^"';\n]+)["']?/i);
+      const filename = filenameMatch?.[1]?.trim()
+        || `Sanction_Screening_${safeCompany}.pdf`;
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = filename;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+    } catch {
+      setDownloadError('Network error — could not download report.');
+    } finally {
+      setIsDownloading(false);
+      setDownloadStatus(null);
+    }
+  };
+
   /* ── Clear history ── */
   const clearHistory = () => {
     localStorage.removeItem(LS_KEY);
@@ -295,9 +481,125 @@ export default function ScreeningClient() {
       </div>
 
       {/* ═══════════════════════════════════════
-          MAIN CONTENT AREA — inbox / results
+          TAB BAR — Basic Screening / Entity Screening
           ═══════════════════════════════════════ */}
-      <div className={s.mainContent}>
+      <div className={s.bsTabBar} role="tablist">
+        <button
+          role="tab"
+          aria-selected={activeTab === 'basic'}
+          aria-controls="bs-panel"
+          className={`${s.bsTab} ${activeTab === 'basic' ? s.bsTabActive : ''}`}
+          onClick={() => setActiveTab('basic')}
+        >
+          Basic Screening
+        </button>
+        <button
+          role="tab"
+          aria-selected={activeTab === 'entity'}
+          aria-controls="entity-panel"
+          className={`${s.bsTab} ${activeTab === 'entity' ? s.bsTabActive : ''}`}
+          onClick={() => setActiveTab('entity')}
+        >
+          Entity Screening
+        </button>
+      </div>
+
+      {/* ═══════════════════════════════════════
+          BASIC SCREENING PANEL
+          ═══════════════════════════════════════ */}
+      <div
+        id="bs-panel"
+        role="tabpanel"
+        className={activeTab === 'basic' ? s.bsContent : s.bsContentHidden}
+      >
+        {/* ── Search card ── */}
+        <div className={s.bsSearchCard}>
+          <label htmlFor="bsInput" className={s.bsLabel}>Organisation name</label>
+          <div className={s.bsInputRow}>
+            <input
+              id="bsInput"
+              className={s.bsInput}
+              type="text"
+              placeholder="Enter organisation name (e.g. GLOBAL INDUSTRIAL CHEMICALS LIMITED)"
+              value={bsQuery}
+              onChange={e => { setBsQuery(e.target.value); if (bsValidation) setBsValidation(null); }}
+              onKeyDown={e => { if (e.key === 'Enter') handleBsSearch(); }}
+              disabled={bsStatus === 'loading'}
+              autoComplete="off"
+            />
+            <button
+              className={s.bsSearchBtn}
+              onClick={handleBsSearch}
+              disabled={bsStatus === 'loading' || !bsQuery.trim()}
+              aria-label="Generate basic screening report"
+            >
+              {bsStatus === 'loading'
+                ? <><span className={s.bsSpinner} /> Generating report&hellip;</>
+                : 'Generate Report →'
+              }
+            </button>
+          </div>
+          {bsValidation && <p className={s.bsValidationError}>{bsValidation}</p>}
+          {bsStatus !== 'loading' && (
+            <p className={s.bsHelperText}>
+              Returns company registration details, director &amp; DIN information,
+              capital structure, and a due-diligence summary.
+            </p>
+          )}
+        </div>
+
+        {/* ── Success: inline PDF viewer ── */}
+        {bsStatus === 'success' && bsPdfUrl && (
+          <div className={s.bsResultCard}>
+            <div className={s.bsResultHeader}>
+              <h2 className={s.bsCompanyHeading}>{bsCompany}</h2>
+              <button
+                className={s.bsDownloadBtn}
+                onClick={handleBsDownload}
+                aria-label="Download PDF report"
+              >
+                &darr; Download PDF
+              </button>
+            </div>
+            <iframe
+              src={bsPdfUrl}
+              className={s.bsPdfFrame}
+              title="Basic Screening Report"
+              aria-label="Basic screening PDF report"
+            />
+          </div>
+        )}
+
+        {/* ── Error ── */}
+        {bsStatus === 'error' && (
+          <div className={s.bsErrorCard}>
+            <p className={s.bsErrorMsg}>
+              {bsErrMsg ?? "Couldn't generate the report. Please try again."}
+            </p>
+            <button className={s.bsRetryBtn} onClick={handleBsSearch}>
+              &circlearrowleft; Retry
+            </button>
+          </div>
+        )}
+
+        {/* ── Not found ── */}
+        {bsStatus === 'not-found' && (
+          <div className={s.bsNotFoundCard}>
+            <p className={s.bsNotFoundMsg}>
+              No details found for &ldquo;{bsCompany}&rdquo;. Please check the name and try again.
+            </p>
+          </div>
+        )}
+      </div>
+
+      {/* ═══════════════════════════════════════
+          ENTITY SCREENING PANEL — existing mainContent
+          ═══════════════════════════════════════ */}
+      <div
+        id="entity-panel"
+        role="tabpanel"
+        className={activeTab === 'entity' ? s.mainContent : s.mainContentHidden}
+      >
 
         {/* ── VIEW 1: INBOX ── */}
         <div className={activeView === 'inbox' ? s.inboxView : s.inboxViewHidden}
@@ -404,9 +706,22 @@ export default function ScreeningClient() {
                       : norm.riskLevel === 'MEDIUM' ? s.riskBadgeXLMedium
                       : s.riskBadgeXLLow
                     }`}>{norm.riskLevel} RISK</span>
+                    <button
+                      className={s.downloadReportBtn}
+                      onClick={handleDownloadReport}
+                      disabled={isDownloading}
+                    >
+                      {isDownloading
+                        ? <><span className={s.downloadSpinner} />{downloadStatus ?? 'Generating…'}</>
+                        : <>↓ Download Report</>
+                      }
+                    </button>
                     <button className={s.newSearchBtn} onClick={openPalette}>+ New Search</button>
                   </div>
                 </div>
+                {downloadError && (
+                  <p className={s.downloadError}>⚠ {downloadError}</p>
+                )}
               </div>
 
               {/* FATF flag */}
@@ -426,7 +741,6 @@ export default function ScreeningClient() {
                           <th>#</th><th>Name</th><th>Source Agency</th><th>Source List</th>
                           {showDOB && <th>DOB</th>}
                           <th>Similarity</th><th>Risk Category</th>
-                          <th className={s.stickyRight}>Action</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -446,14 +760,6 @@ export default function ScreeningClient() {
                               {showDOB && <td className={s.cellMuted}>{m.dob || '—'}</td>}
                               <td><SimCell value={m.similarity} /></td>
                               <td><RiskBadge category={m.risk_category} /></td>
-                              <td className={s.stickyRight}>
-                                {m.detail_page_url ? (
-                                  <a className={s.viewBtn} href={m.detail_page_url}
-                                     target="_blank" rel="noopener noreferrer">View Source</a>
-                                ) : (
-                                  <span className={`${s.viewBtn} ${s.viewBtnDisabled}`}>View Source</span>
-                                )}
-                              </td>
                             </tr>
                           );
                         })}
@@ -510,7 +816,7 @@ export default function ScreeningClient() {
           )}
         </div>
 
-      </div>{/* /mainContent */}
+      </div>{/* /entity-panel */}
 
       {/* ═══════════════════════════════════════
           COMMAND PALETTE — VIEW 2

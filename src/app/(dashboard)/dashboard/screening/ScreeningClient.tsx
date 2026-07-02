@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -485,6 +485,7 @@ export default function ScreeningClient() {
           ═══════════════════════════════════════ */}
       <div className={s.bsTabBar} role="tablist">
         <button
+          id="bs-tab"
           role="tab"
           aria-selected={activeTab === 'basic'}
           aria-controls="bs-panel"
@@ -494,6 +495,7 @@ export default function ScreeningClient() {
           Basic Screening
         </button>
         <button
+          id="entity-tab"
           role="tab"
           aria-selected={activeTab === 'entity'}
           aria-controls="entity-panel"
@@ -510,6 +512,7 @@ export default function ScreeningClient() {
       <div
         id="bs-panel"
         role="tabpanel"
+        aria-labelledby="bs-tab"
         className={activeTab === 'basic' ? s.bsContent : s.bsContentHidden}
       >
         {/* ── Search card ── */}
@@ -598,6 +601,7 @@ export default function ScreeningClient() {
       <div
         id="entity-panel"
         role="tabpanel"
+        aria-labelledby="entity-tab"
         className={activeTab === 'entity' ? s.mainContent : s.mainContentHidden}
       >
 
@@ -741,6 +745,7 @@ export default function ScreeningClient() {
                           <th>#</th><th>Name</th><th>Source Agency</th><th>Source List</th>
                           {showDOB && <th>DOB</th>}
                           <th>Similarity</th><th>Risk Category</th>
+                          <th className={s.stickyRight}>Action</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -760,6 +765,20 @@ export default function ScreeningClient() {
                               {showDOB && <td className={s.cellMuted}>{m.dob || '—'}</td>}
                               <td><SimCell value={m.similarity} /></td>
                               <td><RiskBadge category={m.risk_category} /></td>
+                              <td className={s.stickyRight}>
+                                {m.detail_page_url ? (
+                                  <a
+                                    href={m.detail_page_url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={s.viewBtn}
+                                  >
+                                    View Source
+                                  </a>
+                                ) : (
+                                  <span className={s.viewBtnDisabled}>N/A</span>
+                                )}
+                              </td>
                             </tr>
                           );
                         })}

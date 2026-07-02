@@ -580,7 +580,7 @@ export default function ScreeningClient() {
               {bsErrMsg ?? "Couldn't generate the report. Please try again."}
             </p>
             <button className={s.bsRetryBtn} onClick={handleBsSearch}>
-              &circlearrowleft; Retry
+              ↺ Retry
             </button>
           </div>
         )}

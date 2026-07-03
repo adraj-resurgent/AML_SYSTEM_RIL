@@ -1,3 +1,5 @@
+import 'server-only';
+
 // src/lib/prescreening/screening.ts
 // Server-only module.
 
@@ -7,14 +9,6 @@ import type {
   PepScreeningResult,
   ScreeningApiResponse,
 } from './types';
-
-// ── Pep_Type code → human label ────────────────────────────────────────────
-export const PEP_TYPE_LABELS: Record<string, string> = {
-  PEP: 'Politically Exposed Person',
-  FAM: 'Family Member of PEP',
-  RCA: 'Relative / Close Associate',
-  ASC: 'Associate',
-};
 
 /**
  * Maps optional upstream field names in one place — update here if the

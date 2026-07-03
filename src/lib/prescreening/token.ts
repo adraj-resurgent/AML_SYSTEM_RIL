@@ -1,3 +1,5 @@
+import 'server-only';
+
 // src/lib/prescreening/token.ts
 // Server-only module — never imported from client components.
 

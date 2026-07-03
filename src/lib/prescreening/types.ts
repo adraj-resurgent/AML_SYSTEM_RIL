@@ -74,3 +74,11 @@ export interface PepScreeningResult {
   customerId: string;     // original Customer ID for display/report/audit
   pdfUrl: string | null;  // null when "NA" or absent
 }
+
+// ── Pep_Type code → human label ────────────────────────────────────────────
+export const PEP_TYPE_LABELS: Record<string, string> = {
+  PEP: 'Politically Exposed Person',
+  FAM: 'Family Member of PEP',
+  RCA: 'Relative / Close Associate',
+  ASC: 'Associate',
+};

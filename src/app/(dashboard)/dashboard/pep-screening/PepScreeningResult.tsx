@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import type { PepScreeningResult as ResultType, PepCheckRecord } from '@/lib/prescreening/types';
-import { PEP_TYPE_LABELS } from '@/lib/prescreening/screening';
+import { PEP_TYPE_LABELS } from '@/lib/prescreening/types';
 import s from './PepScreening.module.css';
 
 // ── Helpers ──────────────────────────────────────────────────────────────────

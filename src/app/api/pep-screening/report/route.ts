@@ -39,8 +39,9 @@ export async function GET(req: NextRequest) {
   try {
     const pdfRes = await fetch(rawUrl, { cache: 'no-store' });
     if (!pdfRes.ok) {
+      console.error(`[pep-report] PDF fetch failed: upstream returned ${pdfRes.status}`);
       return NextResponse.json(
-        { error: `PDF fetch failed (upstream ${pdfRes.status})` },
+        { error: 'Could not fetch the report.' },
         { status: 502 },
       );
     }

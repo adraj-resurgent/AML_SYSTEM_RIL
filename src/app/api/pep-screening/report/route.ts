@@ -28,16 +28,23 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'Invalid URL parameter' }, { status: 400 });
   }
 
+  const h = target.hostname.toLowerCase();
   if (
     target.protocol !== 'https:' ||
-    !target.hostname.endsWith(ALLOWED_HOST_SUFFIX)
+    (h !== ALLOWED_HOST_SUFFIX && !h.endsWith('.' + ALLOWED_HOST_SUFFIX)) ||
+    target.username ||
+    target.password
   ) {
     return NextResponse.json({ error: 'URL not permitted' }, { status: 400 });
   }
 
   // ── Proxy the PDF ──────────────────────────────────────────────────────────
   try {
-    const pdfRes = await fetch(rawUrl, { cache: 'no-store' });
+    const pdfRes = await fetch(target.toString(), { cache: 'no-store', redirect: 'manual' });
+    if (pdfRes.status >= 300 && pdfRes.status < 400) {
+      console.error('[pep-report] PDF URL redirected — rejecting');
+      return NextResponse.json({ error: 'Could not fetch the report.' }, { status: 502 });
+    }
     if (!pdfRes.ok) {
       console.error(`[pep-report] PDF fetch failed: upstream returned ${pdfRes.status}`);
       return NextResponse.json(

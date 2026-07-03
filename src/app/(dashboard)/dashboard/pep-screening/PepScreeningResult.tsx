@@ -16,9 +16,13 @@ function statusClass(status?: string): string {
   return s.statusNeutral;
 }
 
+function safeHostname(src: string): string {
+  try { return new URL(src).hostname; } catch { return src; }
+}
+
 function splitSources(raw?: string): string[] {
   if (!raw) return [];
-  return [...new Set(raw.split('|').map(s => s.trim()).filter(Boolean))];
+  return [...new Set(raw.split('|').map(str => str.trim()).filter(Boolean))];
 }
 
 function buildAliasLabel(hit: PepCheckRecord): string {
@@ -141,7 +145,7 @@ function HitCard({ hit, index }: { hit: PepCheckRecord; index: number }) {
             <div className={s.sourceLinks}>
               {sources.map((src, i) => (
                 <a key={i} href={src} className={s.sourceLink} target="_blank" rel="noopener noreferrer">
-                  ↗ {new URL(src).hostname}
+                  ↗ {safeHostname(src)}
                 </a>
               ))}
             </div>
@@ -236,7 +240,9 @@ export function PepScreeningResultView({ result, onReset }: Props) {
         const link = document.createElement('a');
         link.href = proxyUrl;
         link.download = 'PEP-Screening-Report.pdf';
+        document.body.appendChild(link);
         link.click();
+        document.body.removeChild(link);
       } else {
         // Client-side PDF generation (pdfUrl was "NA").
         await generateClientPdf(result);

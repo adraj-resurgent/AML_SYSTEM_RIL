@@ -647,7 +647,7 @@
   text-align: center;
 }
 .errorTitle { font-size: 17px; font-weight: 700; color: #991b1b; margin: 0 0 8px; }
-.errorMsg { font-size: 14px; color: #b91c1c; margin: 0 0 20px; }
+.errorCardMsg { font-size: 14px; color: #b91c1c; margin: 0 0 20px; }
 .retryBtn {
   display: inline-flex; align-items: center; gap: 6px;
   background: #dc2626; color: #ffffff; border: none;

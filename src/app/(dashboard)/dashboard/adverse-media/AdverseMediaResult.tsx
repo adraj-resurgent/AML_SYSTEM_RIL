@@ -91,18 +91,6 @@ interface Props {
 }
 
 export function AdverseMediaResultView({ result, onReset }: Props) {
-  const [downloading, setDownloading] = useState(false);
-
-  async function handleDownload() {
-    setDownloading(true);
-    try {
-      const { generateAdverseMediaPdf } = await import('./generateAdverseMediaPdf');
-      await generateAdverseMediaPdf(result);
-    } finally {
-      setDownloading(false);
-    }
-  }
-
   const generatedAt = new Date(result.generatedAt).toLocaleString('en-IN');
 
   return (
@@ -122,14 +110,6 @@ export function AdverseMediaResultView({ result, onReset }: Props) {
             Reference ID: {result.referenceId} · Generated {generatedAt}
           </p>
         </div>
-        <button
-          className={s.downloadBtn}
-          onClick={handleDownload}
-          disabled={downloading}
-          data-testid="download-report-btn"
-        >
-          {downloading ? '⏳ Generating…' : '⬇ Download Report'}
-        </button>
       </div>
 
       <div className={s.resultActions}>

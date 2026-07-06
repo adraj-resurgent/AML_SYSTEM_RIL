@@ -1,0 +1,198 @@
+/* ============================================================
+   Adverse Media Coverage — search + report page
+   ============================================================ */
+
+/* ── Breadcrumb (fixed below navbar) ── */
+.breadcrumb {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  padding: 10px 48px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 13px;
+}
+.breadcrumbLink       { color: #c9a84c; text-decoration: none; font-weight: 500; }
+.breadcrumbLink:hover { text-decoration: underline; }
+.breadcrumbSep        { color: #6b7280; margin: 0 8px; }
+.breadcrumbCurrent     { color: #1a2340; font-weight: 600; }
+
+/* ── Page root ── */
+.pageRoot {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f0f2f5;
+  padding-top: 120px;
+}
+
+/* ============================================================
+   TOP BAR
+   ============================================================ */
+.topBar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 24px 48px 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #FDE68A;
+  gap: 32px;
+  flex-shrink: 0;
+}
+.topBarLeft { flex: 1; min-width: 0; }
+.pageTitle {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a2340;
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pageTitleIcon { font-size: 20px; line-height: 1; }
+.pageSubtitle {
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 620px;
+}
+
+/* ============================================================
+   MAIN CONTENT
+   ============================================================ */
+.mainContent {
+  flex: 1;
+  padding: 24px 48px 48px;
+}
+
+/* ============================================================
+   SEARCH CARD
+   ============================================================ */
+.searchCard {
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-radius: 14px;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.06),
+    0 4px 16px rgba(0, 0, 0, 0.06);
+  padding: 24px 28px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.searchCard::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, #FBBF24 0%, #FDE68A 60%, transparent 100%);
+  border-radius: 14px 14px 0 0;
+  position: absolute;
+  top: 0; left: 0; right: 0;
+}
+.searchLabel {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 8px;
+}
+.searchInputRow {
+  display: flex;
+  gap: 12px;
+}
+.searchInput {
+  flex: 1;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 14px;
+  color: #1a2340;
+  background: #ffffff;
+  border: 1.5px solid #dde1e7;
+  border-radius: 8px;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+.searchInput:hover  { border-color: #c4c9d4; }
+.searchInput:focus {
+  border-color: #c9a84c;
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.14);
+}
+.searchInput::placeholder { color: #b0b7c3; }
+.searchInput:disabled { background: #f9fafb; color: #9ca3af; cursor: not-allowed; }
+
+.searchBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #c9a84c;
+  color: #0a1628;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 28px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+.searchBtn:hover:not(:disabled) {
+  background: #b8943e;
+  box-shadow: 0 4px 14px rgba(201, 168, 76, 0.35);
+  transform: translateY(-1px);
+}
+.searchBtn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.searchHelperText {
+  font-size: 11px;
+  color: #9ca3af;
+  margin: 10px 0 0;
+}
+
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(10, 22, 40, 0.25);
+  border-top-color: #0a1628;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Error state ── */
+.errorCard {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: 14px;
+  padding: 32px 24px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.errorTitle    { font-size: 17px; font-weight: 700; color: #991b1b; margin: 0 0 8px; }
+.errorCardMsg  { font-size: 14px; color: #b91c1c; margin: 0 0 20px; }
+.retryBtn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #dc2626; color: #ffffff; border: none;
+  border-radius: 8px; padding: 10px 22px;
+  font-family: inherit; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: background 0.2s;
+}
+.retryBtn:hover { background: #b91c1c; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  .breadcrumb     { padding: 10px 16px; }
+  .topBar         { padding: 18px 20px 16px; }
+  .mainContent    { padding: 16px 16px 40px; }
+  .searchCard     { padding: 18px 16px; }
+  .searchInputRow { flex-direction: column; }
+  .searchBtn      { width: 100%; justify-content: center; }
+}

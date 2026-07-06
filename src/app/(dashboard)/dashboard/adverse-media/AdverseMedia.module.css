@@ -196,3 +196,161 @@
   .searchInputRow { flex-direction: column; }
   .searchBtn      { width: 100%; justify-content: center; }
 }
+
+/* ============================================================
+   RESULT VIEW
+   ============================================================ */
+.resultWrapper { margin-top: 0; }
+.resultSection {
+  font-size: 13px; font-weight: 700; color: #6b7280;
+  text-transform: uppercase; letter-spacing: 0.08em; margin: 24px 0 12px;
+}
+.resultActions { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; flex-wrap: wrap; }
+
+/* ── Report header strip ── */
+.reportHeader {
+  background: #1a2340;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  align-items: center;
+  justify-content: space-between;
+}
+.reportHeaderTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  flex: 1;
+  min-width: 240px;
+}
+.reportName { font-size: 18px; font-weight: 700; color: #ffffff; margin: 0; }
+.articleCountBadge {
+  display: inline-flex; align-items: center;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 20px; padding: 4px 12px;
+  font-size: 12px; font-weight: 600; color: #e5e7eb;
+}
+.reportMeta { font-size: 12px; color: #9ca3af; margin: 6px 0 0; width: 100%; }
+
+/* Risk pill (dark-bg strip) */
+.riskPill {
+  display: inline-flex; align-items: center; gap: 5px;
+  border-radius: 20px; padding: 5px 14px;
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+.riskHigh   { background: rgba(220, 38, 38, 0.15); color: #f87171; }
+.riskMedium { background: rgba(251, 191, 36, 0.15); color: #fbbf24; }
+.riskLow    { background: rgba(156, 163, 175, 0.15); color: #d1d5db; }
+.riskNone   { background: rgba(34, 197, 94, 0.15);  color: #4ade80; }
+
+/* ── Download button ── */
+.downloadBtn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #1a2340; color: #c9a84c; border: 1px solid #c9a84c;
+  border-radius: 10px; padding: 11px 24px;
+  font-family: inherit; font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: background 0.2s, color 0.2s;
+}
+.downloadBtn:hover { background: #c9a84c; color: #0a1628; }
+.downloadBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.successBtn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #c9a84c; color: #0a1628; border: none; border-radius: 10px;
+  padding: 11px 24px; font-family: inherit; font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: background 0.2s ease;
+}
+.successBtn:hover { background: #b8943e; }
+
+/* ── No-match / empty state ── */
+.noMatchCard {
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 14px;
+  padding: 48px 32px;
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 20px;
+}
+.noMatchIcon     { font-size: 48px; margin-bottom: 16px; }
+.noMatchTitle    { font-size: 20px; font-weight: 700; color: #166534; margin: 0 0 8px; }
+.noMatchSubtitle { font-size: 14px; color: #16a34a; margin: 0 0 16px; }
+.noMatchMeta     { font-size: 12px; color: #15803d; }
+
+/* ── Article cards ── */
+.articleCard {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  margin-bottom: 16px;
+  padding: 18px 20px;
+}
+.articleTitleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.articleTitleLink {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a2340;
+  text-decoration: none;
+  line-height: 1.4;
+}
+.articleTitleLink:hover { color: #c9a84c; text-decoration: underline; }
+
+.severityBadge {
+  display: inline-flex; align-items: center;
+  border-radius: 20px; padding: 3px 11px; flex-shrink: 0;
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.severityHigh   { background: #fef2f2; border: 1px solid #fca5a5; color: #b91c1c; }
+.severityMedium { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+.severityLow    { background: #f3f4f6; border: 1px solid #e5e7eb; color: #4b5563; }
+
+.articleMeta {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 0 0 10px;
+}
+
+.articleBody {
+  font-size: 13px;
+  color: #374151;
+  line-height: 1.6;
+  margin: 0 0 10px;
+}
+.articleBodyClamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.readMoreBtn {
+  background: none; border: none; padding: 0;
+  font-family: inherit; font-size: 12px; font-weight: 700;
+  color: #c9a84c; cursor: pointer;
+}
+.readMoreBtn:hover { text-decoration: underline; }
+
+.articleFooter { display: flex; }
+.sourceLink {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; color: #2563eb; text-decoration: none;
+  border: 1px solid #bfdbfe; border-radius: 6px; padding: 3px 10px;
+  background: #eff6ff;
+}
+.sourceLink:hover { background: #dbeafe; }
+
+@media (max-width: 768px) {
+  .reportHeader { flex-direction: column; align-items: flex-start; }
+  .articleTitleRow { flex-direction: column; }
+}

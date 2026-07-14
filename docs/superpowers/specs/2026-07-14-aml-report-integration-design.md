@@ -37,10 +37,23 @@ Base: `http://3.111.189.124:5000/api/v1/aml-report`
      "steps_completed": 5
    }
    ```
-   Generation is slow (multiple minutes). Terminal statuses treated as:
-   `completed | ready | done` → success; `failed | error` → failure
-   (same tolerance as the sanction-report flow).
-3. **Download** — `GET /api/v1/aml-report/<job_id>/download` → PDF blob.
+   Generation is **slow — the verified GRIDCO LIMITED run took ~53 minutes**
+   (860+ pipeline steps). Verified terminal payload:
+   ```json
+   {
+     "cin": "L40109OR1995SGC003960",
+     "company_name": "GRIDCO LIMITED",
+     "status": "completed",
+     "filename": "GRIDCO_LIMITED_aml_report.pdf",
+     "download_url": ".../download",
+     "message": "Report generated successfully"
+   }
+   ```
+   Terminal statuses treated as: `completed | ready | done` → success;
+   `failed | error` → failure (same tolerance as the sanction-report flow).
+3. **Download** — `GET /api/v1/aml-report/<job_id>/download` → verified
+   `200 application/pdf` (~700 KB) with
+   `Content-Disposition: attachment; filename=<company>_aml_report.pdf`.
 
 The input field accepts a CIN or a company name; both are passed through as
 `company_name` (the upstream resolves CIN itself, as seen in the status payload).
@@ -77,7 +90,14 @@ Replace the placeholder `handleGenerate` and note card with the real flow:
 
 - **Submit:** POST `/api/aml-report` with the trimmed input as `company_name`.
   Input + button disabled while a job is running.
-- **Poll:** every 10 s (up to 15 min) GET `/api/aml-report/status?job_token=…`.
+- **Poll:** every 30 s (up to 90 min — verified runs take ~53 min) GET
+  `/api/aml-report/status?job_token=…`.
+- **Reload resilience:** because jobs run ~an hour, the active job
+  (`job_token`, `company_name`, `startedAt`) is saved to `localStorage` on
+  submit and cleared on terminal state. On mount, a saved job younger than
+  90 min resumes polling automatically, so a page reload doesn't orphan the
+  report. The progress card notes "You can leave this page — generation
+  continues on the server."
 - **Progress UI (step progress card):** while `status` is
   `submitted`/`processing`, show a progress card in place of the note card:
   spinner, "Generating AML report for <name>…", the humanized `current_step`
@@ -90,8 +110,8 @@ Replace the placeholder `handleGenerate` and note card with the real flow:
   errors all render inline in the card area; the form re-enables so the user can
   retry.
 - Transient poll failures are tolerated: a non-OK / unreachable status response
-  does not abort the run. Only 3 consecutive failed polls, a terminal
-  `failed`/`error` status, or the 15-minute timeout aborts.
+  does not abort the run. Only 5 consecutive failed polls, a terminal
+  `failed`/`error` status, or the 90-minute timeout aborts.
 
 New styles for the progress/success cards go in `AmlReport.module.css`,
 following the existing card look on that page.
@@ -102,7 +122,7 @@ following the existing card look on that page.
 - Empty input → inline validation (already present).
 - Upstream unreachable → 502, inline "Could not reach the report service."
 - Job failed upstream → inline "Report generation failed. Try again."
-- Poll timeout (15 min) → inline timeout message, form re-enabled.
+- Poll timeout (90 min) → inline timeout message, form re-enabled.
 
 ## Testing
 
@@ -114,5 +134,8 @@ following the existing card look on that page.
 ## Out of scope
 
 - Rendering the report inline on the page (the deliverable is a downloadable PDF).
-- Job history / resuming a previous job after page reload.
+- Job history across multiple past jobs (only the single active job is resumed
+  via localStorage).
 - CIN-specific validation of the input.
+- Email/notification when the report is ready (worth considering later given
+  ~1-hour generation times).

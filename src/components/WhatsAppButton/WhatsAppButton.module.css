@@ -1,0 +1,46 @@
+/* Fixed floating WhatsApp chat button — bottom-right on every page. */
+.button {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 50px;
+  background-color: #25d366;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.button:hover {
+  background-color: #1ebe5b;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.5);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  fill: #ffffff;
+}
+
+.label {
+  white-space: nowrap;
+}
+
+/* On small screens, keep the pill but tuck it tighter to the corner. */
+@media (max-width: 480px) {
+  .button {
+    bottom: 16px;
+    right: 16px;
+    padding: 11px 16px;
+    font-size: 14px;
+  }
+}

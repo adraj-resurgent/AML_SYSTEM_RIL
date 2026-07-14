@@ -115,9 +115,7 @@ export default function Footer({ columns = footerColumns, legalLinks = footerLeg
         </div>
 
         <p className={styles.copyright}>{COMPANY.copyright}</p>
-        <p className={styles.copyright}>
-          Made with <span style={{ color: '#e25555' }}>♥</span> by Aditya
-        </p>
+        <p className={styles.copyright}>Registered Office: {COMPANY.registeredOffice}</p>
       </div>
     </footer>
   );

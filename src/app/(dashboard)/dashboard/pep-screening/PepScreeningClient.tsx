@@ -47,7 +47,7 @@ interface FormValues {
 }
 
 const INITIAL: FormValues = {
-  type_name: '',
+  type_name: 'Individual',
   c_id: '',
   name: '',
   alias: '',
@@ -63,12 +63,10 @@ const INITIAL: FormValues = {
 type Errors = Partial<Record<keyof FormValues, string>>;
 
 /* ─── Validators ─────────────────────────────────────────── */
-function validateForm(values: FormValues, isOrg: boolean): Errors {
+function validateForm(values: FormValues): Errors {
   const errs: Errors = {};
-  if (!values.type_name)  errs.type_name = 'Type is required.';
   if (!values.c_id.trim()) errs.c_id = 'Customer ID is required.';
-  if (!values.name.trim()) errs.name = isOrg ? 'Organisation Name is required.' : 'Full Name is required.';
-  if (!values.alias.trim()) errs.alias = 'Alias is required.';
+  if (!values.name.trim()) errs.name = 'Full Name is required.';
   if (!values.country)     errs.country = 'Country is required.';
   if (values.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
     errs.email = 'Enter a valid email address.';
@@ -187,9 +185,6 @@ export default function PepScreeningClient() {
     };
   }, []);
 
-  const isOrg = values.type_name === 'Organisation';
-  const nameLabel = isOrg ? 'Organisation Name' : 'Full Name';
-
   /* ── Field change handlers ── */
   const set = (field: keyof FormValues) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -206,21 +201,10 @@ export default function PepScreeningClient() {
     if (errors.country) setErrors(prev => ({ ...prev, country: undefined }));
   };
 
-  /* When type changes to Organisation, clear DOB and gender */
-  const setType = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const v = e.target.value;
-    setValues(prev => ({
-      ...prev,
-      type_name: v,
-      ...(v === 'Organisation' ? { date_of_birth: '', gender: '' } : {}),
-    }));
-    if (errors.type_name) setErrors(prev => ({ ...prev, type_name: undefined }));
-  };
-
   /* ── Submit ── */
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const errs = validateForm(values, isOrg);
+    const errs = validateForm(values);
     if (Object.keys(errs).length > 0) {
       setErrors(errs);
       return;
@@ -274,8 +258,6 @@ export default function PepScreeningClient() {
   /* ── Helpers ── */
   const inputCls = (field: keyof FormValues) =>
     `${s.fieldInput}${errors[field] ? ' ' + s.hasError : ''}`;
-  const selectCls = (field: keyof FormValues) =>
-    `${s.fieldSelect}${errors[field] ? ' ' + s.hasError : ''}`;
 
   /* ─────────────────────────────────────────────────────────── */
   return (
@@ -355,24 +337,6 @@ export default function PepScreeningClient() {
           <div className={s.sectionBody}>
             <div className={s.fieldGrid}>
 
-              {/* Type */}
-              <div className={s.fieldGroup}>
-                <label className={s.fieldLabel} htmlFor="type_name">
-                  Type <span className={s.required}>*</span>
-                </label>
-                <select
-                  id="type_name"
-                  className={selectCls('type_name')}
-                  value={values.type_name}
-                  onChange={setType}
-                >
-                  <option value="">— Select type —</option>
-                  <option value="Individual">Individual</option>
-                  <option value="Organisation">Organisation</option>
-                </select>
-                {errors.type_name && <span className={s.errorMsg}>{errors.type_name}</span>}
-              </div>
-
               {/* Customer ID */}
               <div className={s.fieldGroup}>
                 <label className={s.fieldLabel} htmlFor="c_id">
@@ -390,38 +354,21 @@ export default function PepScreeningClient() {
                 {errors.c_id && <span className={s.errorMsg}>{errors.c_id}</span>}
               </div>
 
-              {/* Name — label changes with type */}
+              {/* Name */}
               <div className={s.fieldGroup}>
                 <label className={s.fieldLabel} htmlFor="name">
-                  {nameLabel} <span className={s.required}>*</span>
+                  Full Name <span className={s.required}>*</span>
                 </label>
                 <input
                   id="name"
                   type="text"
                   className={inputCls('name')}
-                  placeholder={isOrg ? 'e.g. Acme Corporation Ltd.' : 'e.g. John Michael Doe'}
+                  placeholder="e.g. John Michael Doe"
                   value={values.name}
                   onChange={set('name')}
                   autoComplete="off"
                 />
                 {errors.name && <span className={s.errorMsg}>{errors.name}</span>}
-              </div>
-
-              {/* Alias */}
-              <div className={s.fieldGroup}>
-                <label className={s.fieldLabel} htmlFor="alias">
-                  Alias <span className={s.required}>*</span>
-                </label>
-                <input
-                  id="alias"
-                  type="text"
-                  className={inputCls('alias')}
-                  placeholder="Known alternate name or alias"
-                  value={values.alias}
-                  onChange={set('alias')}
-                  autoComplete="off"
-                />
-                {errors.alias && <span className={s.errorMsg}>{errors.alias}</span>}
               </div>
 
               {/* Country — searchable dropdown, full width */}
@@ -452,43 +399,55 @@ export default function PepScreeningClient() {
           <div className={s.sectionBody}>
             <div className={s.fieldGrid}>
 
-              {/* Date of Birth — Individual only */}
-              {!isOrg && (
-                <div className={s.fieldGroup}>
-                  <label className={s.fieldLabel} htmlFor="date_of_birth">
-                    Date of Birth
-                  </label>
-                  <input
-                    id="date_of_birth"
-                    type="date"
-                    className={s.fieldInput}
-                    value={values.date_of_birth}
-                    onChange={set('date_of_birth')}
-                    max={new Date().toISOString().split('T')[0]}
-                  />
-                </div>
-              )}
+              {/* Date of Birth */}
+              <div className={s.fieldGroup}>
+                <label className={s.fieldLabel} htmlFor="date_of_birth">
+                  Date of Birth
+                </label>
+                <input
+                  id="date_of_birth"
+                  type="date"
+                  className={s.fieldInput}
+                  value={values.date_of_birth}
+                  onChange={set('date_of_birth')}
+                  max={new Date().toISOString().split('T')[0]}
+                />
+              </div>
 
-              {/* Gender — Individual only */}
-              {!isOrg && (
-                <div className={s.fieldGroup}>
-                  <label className={s.fieldLabel} htmlFor="gender">
-                    Gender
-                  </label>
-                  <select
-                    id="gender"
-                    className={s.fieldSelect}
-                    value={values.gender}
-                    onChange={set('gender')}
-                  >
-                    <option value="">— Select gender —</option>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                    <option value="Other">Other</option>
-                    <option value="Prefer not to say">Prefer not to say</option>
-                  </select>
-                </div>
-              )}
+              {/* Gender */}
+              <div className={s.fieldGroup}>
+                <label className={s.fieldLabel} htmlFor="gender">
+                  Gender
+                </label>
+                <select
+                  id="gender"
+                  className={s.fieldSelect}
+                  value={values.gender}
+                  onChange={set('gender')}
+                >
+                  <option value="">— Select gender —</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </div>
+
+              {/* Alias */}
+              <div className={s.fieldGroup}>
+                <label className={s.fieldLabel} htmlFor="alias">
+                  Alias
+                </label>
+                <input
+                  id="alias"
+                  type="text"
+                  className={inputCls('alias')}
+                  placeholder="Known alternate name or alias"
+                  value={values.alias}
+                  onChange={set('alias')}
+                  autoComplete="off"
+                />
+              </div>
 
               {/* Address — full width */}
               <div className={`${s.fieldGroup} ${s.fieldFull}`}>
@@ -564,7 +523,7 @@ export default function PepScreeningClient() {
               <span className={s.submitMetaTitle}>
                 {loading ? 'Contacting PEP database…' : 'Ready to screen?'}
               </span>
-              <span className={s.submitMetaHint}>5 required fields · 6 optional · results in seconds</span>
+              <span className={s.submitMetaHint}>3 required fields · 7 optional · results in seconds</span>
             </div>
             <button type="submit" className={s.submitBtn} disabled={loading}>
               {loading

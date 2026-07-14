@@ -28,7 +28,6 @@ export async function POST(req: NextRequest) {
   // ── Server-side required-field validation (defence in depth) ───────────────
   if (!body.fullName?.trim())   return NextResponse.json({ error: 'fullName is required' },   { status: 400 });
   if (!body.customerId?.trim()) return NextResponse.json({ error: 'customerId is required' }, { status: 400 });
-  if (!body.alias?.trim())      return NextResponse.json({ error: 'alias is required' },      { status: 400 });
   if (!body.country?.trim())    return NextResponse.json({ error: 'country is required' },    { status: 400 });
 
   // ── Call screening service ─────────────────────────────────────────────────

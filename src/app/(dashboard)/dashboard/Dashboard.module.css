@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
-
 /* ============================================================
    Dashboard — #F8F9FA light theme, 2×3 card grid
    ============================================================ */
@@ -9,7 +7,7 @@
   min-height: 100vh;
   padding-top: 80px;     /* fixed navbar */
   padding-bottom: 60px;  /* footer breathing room */
-  font-family: var(--font-primary, 'Inter', 'Poppins', sans-serif);
+  font-family: var(--font-inter, 'Inter', sans-serif);
   color: var(--color-text-primary, #1a2340);
 }
 
@@ -124,6 +122,54 @@
 }
 
 /* ============================================================
+   Empty state (first-time users)
+   ============================================================ */
+.emptyState {
+  max-width: 480px;
+  margin: 0 auto 8px;
+  padding: 32px 48px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.emptyIcon { font-size: 40px; line-height: 1; }
+
+.emptyTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a2340;
+  margin: 0;
+}
+
+.emptyDesc {
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.emptyBtn {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #f5d485 0%, #d4900a 60%, #a67c2e 100%);
+  color: #0a1628;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: 0 4px 0 #8b6914, 0 6px 16px rgba(212,144,10,0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.emptyBtn:hover {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #8b6914, 0 3px 8px rgba(212,144,10,0.25);
+}
+
+/* ============================================================
    SECTION 2 — Compliance Modules (2×3 grid)
    ============================================================ */
 .modulesSection {
@@ -160,13 +206,13 @@
   background: linear-gradient(to right, #e5e7eb, transparent);
 }
 
-/* 2×3 grid */
+/* 2×2 grid */
 .cardsGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(2, auto);
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
   overflow: visible;
+  align-items: stretch;
 }
 
 /* ── Card base ── */
@@ -174,6 +220,7 @@
 .cardSoon {
   width: 100%;
   min-height: 200px;
+  height: 100%;
   padding: 22px 20px;
   display: flex;
   flex-direction: column;
@@ -266,10 +313,8 @@
   color: #6b7280;
   margin: 0;
   flex: 1;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  max-width: 480px;
+  line-height: 1.6;
 }
 
 /* Badges */
@@ -397,7 +442,7 @@
   .heroRight { width: 100%; }
   .hero { padding: 24px 20px 20px; }
   .modulesSection { padding: 16px 20px 28px; }
-  .cardsGrid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .cardsGrid { gap: 14px; }
   .greetingName { font-size: 26px; }
   .statCard { padding: 12px 14px; }
   .statValue { font-size: 18px; }

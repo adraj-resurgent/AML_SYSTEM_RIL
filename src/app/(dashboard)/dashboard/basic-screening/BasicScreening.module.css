@@ -1,0 +1,240 @@
+/* ============================================================
+   Basic Screening Page
+   ============================================================ */
+
+/* ── Breadcrumb ── */
+.breadcrumb {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  padding: 10px 48px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 13px;
+}
+.breadcrumbLink       { color: #c9a84c; text-decoration: none; font-weight: 500; }
+.breadcrumbLink:hover { text-decoration: underline; }
+.breadcrumbSep        { color: #6b7280; margin: 0 8px; }
+.breadcrumbCurrent    { color: #1a2340; font-weight: 600; }
+
+/* ── Page root ── */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f8f9fa;
+  padding-top: 120px;
+}
+
+/* ── Top bar ── */
+.topBar {
+  display: flex;
+  align-items: flex-start;
+  padding: 28px 48px 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+.topBarLeft { flex: 1; }
+.pageTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a2340;
+  margin: 0 0 4px;
+}
+.pageSubtitle {
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── Content area ── */
+.content {
+  padding: 28px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Search card ── */
+.searchCard {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 28px 32px;
+}
+.label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a2340;
+  margin-bottom: 10px;
+}
+.inputRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.input {
+  flex: 1;
+  height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1a2340;
+  background: #eff6ff;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  font-family: inherit;
+}
+.input:focus        { border-color: #c9a84c; background: #ffffff; }
+.input:disabled     { opacity: 0.6; cursor: not-allowed; }
+.input::placeholder { color: #9ca3af; }
+
+.generateBtn {
+  height: 44px;
+  padding: 0 24px;
+  background: #1a2340;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s ease;
+  font-family: inherit;
+  flex-shrink: 0;
+}
+.generateBtn:hover:not(:disabled) { background: #c9a84c; }
+.generateBtn:disabled              { opacity: 0.6; cursor: not-allowed; }
+
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: bsSpin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes bsSpin { to { transform: rotate(360deg); } }
+
+.validationError {
+  font-size: 12px;
+  color: #dc2626;
+  margin: 6px 0 0;
+}
+.helperText {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 10px 0 0;
+  line-height: 1.5;
+}
+
+/* ── Loading card ── */
+.loadingCard {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+.loadingSpinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #c9a84c;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.loadingText     { flex: 1; }
+.loadingTitle    { font-size: 15px; font-weight: 600; color: #1a2340; margin: 0 0 4px; }
+.loadingSubtitle { font-size: 13px; color: #6b7280; margin: 0 0 6px; }
+.elapsed         { color: #c9a84c; font-weight: 600; }
+.loadingHint     { font-size: 12px; color: #9ca3af; margin: 0; }
+
+/* ── Success card ── */
+.successCard {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.successIcon  { font-size: 22px; color: #16a34a; font-weight: 700; flex-shrink: 0; }
+.successTitle { font-size: 15px; font-weight: 600; color: #14532d; margin: 0 0 2px; }
+.successSub   { font-size: 13px; color: #166534; margin: 0; }
+.runAgainBtn {
+  margin-left: auto;
+  padding: 9px 18px;
+  background: #1a2340;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.runAgainBtn:hover { background: #c9a84c; }
+
+/* ── Error card ── */
+.errorCard {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.errorMsg {
+  flex: 1;
+  font-size: 13px;
+  color: #dc2626;
+  margin: 0;
+}
+.retryBtn {
+  padding: 8px 16px;
+  background: #dc2626;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.retryBtn:hover { background: #b91c1c; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .breadcrumb  { padding: 10px 16px; }
+  .topBar      { padding: 20px 20px 16px; }
+  .content     { padding: 20px; }
+  .inputRow    { flex-direction: column; align-items: stretch; }
+  .generateBtn { width: 100%; justify-content: center; }
+  .successCard { flex-wrap: wrap; }
+  .runAgainBtn { margin-left: 0; width: 100%; justify-content: center; }
+}

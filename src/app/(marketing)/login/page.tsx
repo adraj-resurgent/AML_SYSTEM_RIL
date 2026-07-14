@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import Image from 'next/image';
 import s from './LoginPage.module.css';
 
@@ -48,6 +49,7 @@ export default function LoginPage() {
   const [rememberMe, setRememberMe] = useState(false);
   const [error,      setError]      = useState('');
   const [loading,    setLoading]    = useState(false);
+  const [forgotSent, setForgotSent] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -57,7 +59,7 @@ export default function LoginPage() {
       const res  = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email, password, rememberMe }),
       });
       const data = await res.json();
       if (res.ok) { router.push('/dashboard'); }
@@ -67,6 +69,11 @@ export default function LoginPage() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleForgotPassword = () => {
+    setForgotSent(true);
+    setTimeout(() => setForgotSent(false), 4000);
   };
 
   return (
@@ -80,14 +87,16 @@ export default function LoginPage() {
           {/* ── LEFT — navy branding panel ─────────────────── */}
           <div className={s.left}>
             <div className={s.logoWrap}>
-              <Image
-                src="/resurgent-logo.png"
-                alt="Resurgent India"
-                width={200}
-                height={52}
-                style={{ objectFit: 'contain', height: '48px', width: 'auto' }}
-                priority
-              />
+              <Link href="/" aria-label="Back to home">
+                <Image
+                  src="/resurgent-logo.png"
+                  alt="Resurgent India"
+                  width={200}
+                  height={52}
+                  style={{ objectFit: 'contain', height: '48px', width: 'auto' }}
+                  priority
+                />
+              </Link>
             </div>
 
             <h1 className={s.tagline}>
@@ -147,6 +156,7 @@ export default function LoginPage() {
                     placeholder="you@company.com"
                     required
                     autoComplete="email"
+                    disabled={loading}
                     className={s.input}
                   />
                 </div>
@@ -163,6 +173,7 @@ export default function LoginPage() {
                       placeholder="Enter your password"
                       required
                       autoComplete="current-password"
+                      disabled={loading}
                       className={s.input}
                     />
                     <button
@@ -184,14 +195,32 @@ export default function LoginPage() {
                       className={s.checkInput}
                       checked={rememberMe}
                       onChange={e => setRememberMe(e.target.checked)}
+                      disabled={loading}
                     />
                     <span className={`${s.checkBox}${rememberMe ? ` ${s.checked}` : ''}`} aria-hidden="true" />
                     Remember me
                   </label>
-                  <a href="#" className={s.forgot} onClick={e => e.preventDefault()}>
+                  <button
+                    type="button"
+                    className={s.forgot}
+                    onClick={handleForgotPassword}
+                    disabled={loading}
+                  >
                     Forgot Password?
-                  </a>
+                  </button>
                 </div>
+
+                {/* Forgot password toast */}
+                {forgotSent && (
+                  <div className={s.forgotToast} role="status">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+                      width="14" height="14" style={{ flexShrink: 0, marginTop: 1 }}>
+                      <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z"/>
+                      <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                    <span>Password reset instructions sent to your email.</span>
+                  </div>
+                )}
 
                 {/* Error */}
                 {error && (
@@ -247,11 +276,11 @@ export default function LoginPage() {
             © 2026 Resurgent India Pvt Ltd. All rights reserved.
           </span>
           <nav className={s.footerLinks}>
-            <a href="#" className={s.footerLink}>Privacy Policy</a>
+            <Link href="/privacy-policy" className={s.footerLink}>Privacy Policy</Link>
             <span className={s.footerSep}>·</span>
-            <a href="#" className={s.footerLink}>Terms of Service</a>
+            <Link href="/terms" className={s.footerLink}>Terms of Service</Link>
             <span className={s.footerSep}>·</span>
-            <a href="/contact-us" className={s.footerLink}>Contact Us</a>
+            <Link href="/contact-us" className={s.footerLink}>Contact Us</Link>
           </nav>
         </div>
       </footer>

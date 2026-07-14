@@ -28,9 +28,17 @@ export interface PricingPlan {
   badge: string;
   price: string;
   period: string;
+  /** Optional secondary price line shown below the main price (e.g. "(~$180/year)"). */
+  secondaryPrice?: string;
+  /** Optional target-audience line (e.g. "Small NBFCs, co-operatives, fintechs"). */
+  target?: string;
   description: string;
   features: string[];
   highlighted: boolean;
+  /** CTA button label. Defaults to "Get Started" if omitted. */
+  ctaLabel?: string;
+  /** CTA destination. Defaults to /contact-us if omitted. */
+  ctaHref?: string;
 }
 
 /** A navbar link, optionally with a hover dropdown. */

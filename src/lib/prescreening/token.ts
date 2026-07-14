@@ -68,14 +68,16 @@ export async function getToken(): Promise<string> {
   console.log('[prescreening] tokenV2 response keys:', typeof json === 'object' && json !== null ? Object.keys(json) : typeof json);
 
   // Parse defensively — different PreScreening API versions return the token in different fields.
+  const j = json as Record<string, unknown>;
+  const nested = (j.data as Record<string, unknown> | undefined) ?? (j.Data as Record<string, unknown> | undefined);
   const token: string | undefined =
     typeof json === 'string'
       ? json
-      : (json as Record<string, unknown>).token as string ??
-        (json as Record<string, unknown>).Token as string ??
-        (json as Record<string, unknown>).data as string ??
-        (json as Record<string, unknown>).Data as string ??
-        (json as Record<string, unknown>).access_token as string;
+      : j.token as string ??
+        j.Token as string ??
+        j.access_token as string ??
+        nested?.access_token as string ??
+        nested?.token as string;
 
   if (!token || typeof token !== 'string') {
     throw new Error('[prescreening] Could not extract token. Raw response: ' + JSON.stringify(json).slice(0, 200));

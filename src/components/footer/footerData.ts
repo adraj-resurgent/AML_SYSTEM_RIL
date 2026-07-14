@@ -15,17 +15,17 @@ export const footerColumns: FooterColumn[] = [
   {
     heading: 'About',
     links: [
-      { label: 'Our Team', href: '#' },
-      { label: 'Life at Resurgent India', href: '#' },
-      { label: 'Recognitions', href: '#' },
-      { label: 'Careers', href: '#' },
+      { label: 'Company', href: '/about' },
+      { label: 'Our Team', href: '/about#team' },
+      { label: 'Pricing', href: '/pricing' },
+      { label: 'Careers', href: 'https://www.resurgentindia.com/career' },
     ],
   },
   {
     heading: 'Help and Information',
     links: [
-      { label: 'Our Blogs', href: '#' },
-      { label: 'Newsletters', href: '#' },
+      { label: 'Security', href: '/security' },
+      { label: 'Blog', href: '/blog' },
       { label: 'FAQs', href: '/pricing' },
       { label: 'Contact Us', href: '/contact-us' },
     ],
@@ -34,6 +34,6 @@ export const footerColumns: FooterColumn[] = [
 
 /** Links shown in the bottom legal bar. */
 export const footerLegalLinks: FooterLink[] = [
-  { label: 'Terms & Conditions', href: '#' },
-  { label: 'Privacy Policy', href: '#' },
+  { label: 'Terms & Conditions', href: '/terms' },
+  { label: 'Privacy Policy', href: '/privacy-policy' },
 ];

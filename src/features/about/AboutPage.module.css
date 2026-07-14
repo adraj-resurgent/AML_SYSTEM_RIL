@@ -1,0 +1,365 @@
+/* ==========================================================================
+   /about page layout. Navy hero header, light body, stats bar, team grid.
+   ========================================================================== */
+
+/* ---------- Hero header ---------- */
+.hero {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: calc(var(--navbar-height) + 48px) 0 64px;
+}
+
+.heroInner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.breadcrumb {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: rgba(255, 255, 255, 0.6);
+  transition: color var(--transition-base);
+}
+
+.breadcrumb a:hover {
+  color: var(--color-accent);
+}
+
+.heroTitle {
+  font-size: 46px;
+  font-weight: 800;
+  margin-bottom: 16px;
+  max-width: 880px;
+}
+
+.heroSubtext {
+  font-size: 19px;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.6;
+  max-width: 760px;
+}
+
+/* ---------- Generic content section ---------- */
+.section {
+  padding: 72px 0;
+}
+
+.sectionTinted {
+  background-color: var(--color-bg-light);
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.containerNarrow {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.sectionTitle {
+  font-size: 32px;
+  color: var(--color-primary);
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.overviewPara {
+  font-size: 17px;
+  color: var(--color-text-dark);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.overviewPara:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Stats bar ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.statBox {
+  background: var(--color-card-navy);
+  color: var(--color-white);
+  border-radius: var(--radius-md);
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.statNumber {
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--color-accent);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.statLabel {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.4;
+}
+
+/* ---------- Credentials ---------- */
+.credList {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.credItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: var(--color-white);
+  border: 1px solid rgba(26, 58, 107, 0.1);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+
+.credCheck {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.credTitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.credDesc {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* ---------- Team ---------- */
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.teamCard {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-white);
+  border: 1px solid rgba(26, 58, 107, 0.1);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.teamCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.teamPhoto {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  object-position: top center;
+  background: var(--color-bg-light);
+  display: block;
+}
+
+.teamBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+}
+
+.teamName {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.teamTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent-dark);
+  margin-bottom: 12px;
+}
+
+.teamBio {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  flex: 1;
+  margin-bottom: 16px;
+}
+
+.teamLinkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+  transition: color var(--transition-base);
+}
+
+.teamLinkedin:hover {
+  color: var(--color-accent-dark);
+}
+
+/* ---------- Why choose us (3 columns) ---------- */
+.whyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.whyCol {
+  background: var(--color-white);
+  border: 1px solid rgba(26, 58, 107, 0.1);
+  border-top: 3px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  padding: 28px;
+}
+
+.whyTitle {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 12px;
+}
+
+.whyText {
+  font-size: 15px;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+/* ---------- Contact CTA ---------- */
+.ctaSection {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: 72px 0;
+}
+
+.ctaInner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.ctaHeading {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.ctaBody {
+  font-size: 17px;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.ctaButtons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.ctaSecondary {
+  font-size: 15px;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.ctaSecondary a {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.ctaDetails {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.8;
+}
+
+.ctaDetails a {
+  color: var(--color-accent);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .teamGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .whyGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroTitle {
+    font-size: 32px;
+  }
+  .heroSubtext {
+    font-size: 16px;
+  }
+  .credList {
+    grid-template-columns: 1fr;
+  }
+  .sectionTitle {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 560px) {
+  .teamGrid {
+    grid-template-columns: 1fr;
+  }
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}

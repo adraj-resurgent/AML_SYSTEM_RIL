@@ -49,8 +49,12 @@ export default function PricingSection({
                 <h2 className={styles.planName}>{plan.name}</h2>
                 <div className={styles.priceRow}>
                   <span className={styles.price}>{plan.price}</span>
-                  <span className={styles.period}>{plan.period}</span>
+                  {plan.period && <span className={styles.period}>{plan.period}</span>}
                 </div>
+                {plan.secondaryPrice && (
+                  <p className={styles.secondaryPrice}>{plan.secondaryPrice}</p>
+                )}
+                {plan.target && <p className={styles.target}>{plan.target}</p>}
                 <p className={styles.planDescription}>{plan.description}</p>
 
                 <ul className={styles.features}>
@@ -67,18 +71,22 @@ export default function PricingSection({
                 </ul>
 
                 <Button
-                  href="/contact-us"
+                  href={plan.ctaHref ?? '/contact-us'}
                   variant={plan.highlighted ? 'primary' : 'outline'}
                   fullWidth
                 >
-                  Get Started
+                  {plan.ctaLabel ?? 'Get Started'}
                 </Button>
               </article>
             ))}
           </div>
 
           <p className={styles.note}>
-            All prices in USD. Indian clients contact us for INR pricing.
+            All prices include GST-compliant invoicing in INR. USD pricing available for international
+            clients. Contact:{' '}
+            <a href="mailto:aditya.kumar@resurgentindia.com" className={styles.noteLink}>
+              aditya.kumar@resurgentindia.com
+            </a>
           </p>
 
           {/* FAQ accordion */}

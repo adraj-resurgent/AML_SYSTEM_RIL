@@ -161,7 +161,7 @@ export default function Navbar({ links = navLinks }: NavbarProps) {
           <Button href="/contact-us" variant="outline" fullWidth>
             Request Demo
           </Button>
-          <Button href="#" variant="outline" fullWidth>
+          <Button href="/login" variant="outline" fullWidth>
             User Login
           </Button>
         </div>

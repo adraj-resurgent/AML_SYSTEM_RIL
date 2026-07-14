@@ -73,3 +73,4 @@ samconfig.toml
 *.pfx
 accessKeys.csv
 credentials
+.gstack/

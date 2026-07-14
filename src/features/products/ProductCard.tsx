@@ -33,14 +33,15 @@ export default function ProductCard({ product }: ProductCardProps) {
   const lift = hovered ? 'translateY(-12px) scale(1.04)' : 'translateY(0) scale(1)';
 
   const cardStyle: React.CSSProperties = {
-    // minHeight (not fixed height) so narrower mobile cards grow instead of
-    // clipping content; align-items:stretch on the track keeps them uniform.
-    minHeight: 510,
+    // No explicit height: the track's `align-items: stretch` equalises every
+    // card to the tallest one (stretch only applies when the cross-size is
+    // auto — an explicit height:100% would fall back to content height and
+    // leave shorter cards, like AML, undersized). The flex column + flex:1
+    // spacer then pins the CTA to the bottom regardless of bullet count.
     boxSizing: 'border-box',
     scrollSnapAlign: 'start',
     display: 'flex',
     flexDirection: 'column',
-    justifyContent: 'space-between',
     backgroundColor: '#F0F2F5',
     borderRadius: '16px',
     padding: '28px',
@@ -90,8 +91,8 @@ export default function ProductCard({ product }: ProductCardProps) {
         style={{
           display: 'flex',
           flexDirection: 'column',
-          flex: 1,
-          marginBottom: 8,
+          flexShrink: 0,
+          marginBottom: 0,
           listStyle: 'none',
           padding: 0,
         }}
@@ -135,6 +136,9 @@ export default function ProductCard({ product }: ProductCardProps) {
         ))}
       </ul>
 
+      {/* Spacer absorbs remaining vertical space so button pins to bottom */}
+      <div style={{ flex: 1 }} aria-hidden="true" />
+
       <Link
         href="/contact-us"
         style={{
@@ -147,7 +151,8 @@ export default function ProductCard({ product }: ProductCardProps) {
           fontSize: '15px',
           cursor: 'pointer',
           width: '100%',
-          marginTop: '20px',
+          flexShrink: 0,
+          marginTop: '16px',
           transition: 'all 0.2s ease',
           display: 'block',
           textAlign: 'center',

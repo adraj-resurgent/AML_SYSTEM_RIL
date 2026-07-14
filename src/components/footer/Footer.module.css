@@ -188,10 +188,15 @@
   line-height: 1.6;
 }
 
-/* "Made with ♥" line — sits 4px below the copyright line */
+/* Legal lines (CIN/GSTIN, registered office) sit 4px below the copyright line */
 .copyright + .copyright {
-  padding: 0 0 16px;
+  padding: 0;
   margin-top: 4px;
+}
+
+/* Last legal line gets the bottom breathing room */
+.copyright:last-child {
+  padding-bottom: 16px;
 }
 
 /* ---------- Responsive ---------- */

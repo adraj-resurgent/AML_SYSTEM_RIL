@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
     await pool.query(
       `INSERT INTO users
         (name, email, password, company, role, account_type, expires_at, is_active)
-       VALUES ($1,$2,$3,$4,$5,'demo',$6,true)
+       VALUES ($1,$2,$3,x$4,$5,'demo',$6,true)
        ON CONFLICT (email) DO UPDATE
          SET name=$1, password=$3, company=$4, role=$5, expires_at=$6, is_active=true`,
       [name, email, hash, company, userRole, expiresAt]

@@ -1,4 +1,4 @@
-﻿import { COMPANY } from '@/lib/constants';
+import { COMPANY } from '@/lib/constants';
 import styles from './AnimatedOrbit.module.css';
 
 interface OrbitNode {
@@ -38,7 +38,7 @@ export default function AnimatedOrbit({ nodes = DEFAULT_NODES }: AnimatedOrbitPr
           <div
             key={node.label}
             className={styles.nodeAnchor}
-            style={{ transform: `rotate(${node.angle}deg) translateY(-180px)` }}
+            style={{ transform: `rotate(${node.angle}deg) translateY(-40.9cqmin)` }}
           >
             {/* counterRotor cancels the rotor's spin; inner rotate cancels the anchor angle */}
             <div className={styles.counterRotor}>

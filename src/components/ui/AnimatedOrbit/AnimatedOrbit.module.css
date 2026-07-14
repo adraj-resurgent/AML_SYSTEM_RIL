@@ -1,8 +1,15 @@
-﻿.orbit {
+/* Fully fluid orbit.
+   - aspect-ratio: 1/1 guarantees a perfect circle at any width (never an oval).
+   - container-type: size lets descendants size themselves in `cqmin`
+     (= a % of the orbit's own width), so the node radius, shield, dots and
+     labels all scale proportionally with the orbit — no breakpoints, no zoom.
+   The reference geometry was a 440px orbit; every cqmin value below is that
+   reference size expressed as a percentage (e.g. 180/440 = 40.9cqmin). */
+.orbit {
   position: relative;
-  width: 440px;
-  height: 440px;
-  max-width: 100%;
+  width: min(440px, 100%);
+  aspect-ratio: 1 / 1;
+  container-type: size;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -12,7 +19,7 @@
 /* Outer dashed, glowing ring */
 .ring {
   position: absolute;
-  inset: 20px;
+  inset: 4.5%; /* proportional, so nodes stay just inside the ring at any size */
   border: 2px dashed rgba(255, 255, 255, 0.45);
   border-radius: 50%;
   box-shadow:
@@ -34,7 +41,7 @@
   left: 50%;
   width: 0;
   height: 0;
-  /* transform set inline per-node (rotate + translate) */
+  /* transform set inline per-node: rotate(angle) translateY(-40.9cqmin) */
 }
 
 /* counter-rotates against the rotor so labels never tumble */
@@ -52,15 +59,17 @@
   align-items: center;
   gap: 6px;
   transform-origin: center;
-  width: 120px;
-  margin-left: -60px;
-  margin-top: -20px;
+  /* Size and centering scale with the orbit (120px / 440 = 27.3cqmin). */
+  width: 27.3cqmin;
+  min-width: 84px;
+  margin-left: -13.65cqmin;
+  margin-top: -4.5cqmin;
   /* counter-rotation set inline to keep label upright */
 }
 
 .dot {
-  width: 16px;
-  height: 16px;
+  width: clamp(7px, 3.6cqmin, 16px);
+  height: clamp(7px, 3.6cqmin, 16px);
   border-radius: 50%;
   background-color: #f5a623;
   box-shadow: 0 0 12px rgba(245, 166, 35, 0.8);
@@ -68,7 +77,7 @@
 }
 
 .nodeLabel {
-  font-size: 12px;
+  font-size: clamp(10px, 2.7cqmin, 12px);
   font-weight: 600;
   color: #ffffff;
   text-align: center;
@@ -76,11 +85,12 @@
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
-/* Central shield */
+/* Central shield — sized as a share of the orbit so it scales with it */
 .shield {
   position: relative;
-  width: 120px;
-  height: 140px;
+  width: 27.3%;
+  aspect-ratio: 120 / 140;
+  height: auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -99,7 +109,7 @@
   position: relative;
   z-index: 1;
   font-family: var(--font-heading);
-  font-size: 38px;
+  font-size: clamp(18px, 8.6cqmin, 38px);
   font-weight: 800;
   color: #1E3A5F;
   letter-spacing: 1px;
@@ -137,29 +147,5 @@
   }
   50% {
     transform: translateY(-10px);
-  }
-}
-
-@media (max-width: 1024px) {
-  .orbit {
-    width: 400px;
-    height: 400px;
-    transform: scale(0.92);
-  }
-}
-
-@media (max-width: 768px) {
-  .orbit {
-    width: 340px;
-    height: 340px;
-    transform: scale(0.82);
-  }
-}
-
-@media (max-width: 480px) {
-  .orbit {
-    width: 300px;
-    height: 300px;
-    transform: scale(0.68);
   }
 }

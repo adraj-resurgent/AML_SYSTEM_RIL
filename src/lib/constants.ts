@@ -3,13 +3,17 @@
    ========================================================================== */
 
 export const COMPANY = {
-  name: 'Resurgent India Pvt Ltd',
+  name: 'Resurgent India Limited',
   shortName: 'Resurgent India',
   initials: 'RIL',
   logo: '/resurgent-logo.png',
   logoAlt: 'Resurgent India Logo',
-  copyright: '© 2005 Resurgent India Pvt Ltd. All rights reserved.',
+  copyright: '© Resurgent India Limited. All rights reserved.',
   email: 'contact@resurgentindia.com',
+  cin: '[ADD YOUR CIN]',
+  gstin: '[ADD YOUR GSTIN]',
+  registeredOffice:
+    'Unit 903-906, 9th Floor, Tower C, Unitech Business Zone, Nirvana Country, Sector 50, Gurugram 122018',
 } as const;
 
 export const TAGLINES = {

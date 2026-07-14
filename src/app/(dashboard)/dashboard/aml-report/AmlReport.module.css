@@ -1,0 +1,180 @@
+/* ============================================================
+   AML Report Page
+   Mirrors the Basic Screening / Sanction Screening layout.
+   ============================================================ */
+
+/* ── Breadcrumb ── */
+.breadcrumb {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  padding: 10px 48px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 13px;
+}
+.breadcrumbLink       { color: #c9a84c; text-decoration: none; font-weight: 500; }
+.breadcrumbLink:hover { text-decoration: underline; }
+.breadcrumbSep        { color: #6b7280; margin: 0 8px; }
+.breadcrumbCurrent    { color: #1a2340; font-weight: 600; }
+
+/* ── Page root ── */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f8f9fa;
+  padding-top: 120px;
+}
+
+/* ── Top bar ── */
+.topBar {
+  display: flex;
+  align-items: flex-start;
+  padding: 28px 48px 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+.topBarLeft { flex: 1; }
+.pageTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a2340;
+  margin: 0 0 4px;
+}
+.pageSubtitle {
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── Tab bar ── */
+.tabBar {
+  display: flex;
+  gap: 4px;
+  padding: 0 48px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+.tab {
+  padding: 14px 4px;
+  margin-right: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+.tabActive {
+  color: #1a2340;
+  border-bottom-color: #c9a84c;
+}
+
+/* ── Content area ── */
+.content {
+  padding: 28px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Search card ── */
+.searchCard {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 28px 32px;
+}
+.label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a2340;
+  margin-bottom: 10px;
+}
+.inputRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.input {
+  flex: 1;
+  height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1a2340;
+  background: #eff6ff;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  font-family: inherit;
+}
+.input:focus        { border-color: #c9a84c; background: #ffffff; }
+.input:disabled     { opacity: 0.6; cursor: not-allowed; }
+.input::placeholder { color: #9ca3af; }
+
+.generateBtn {
+  height: 44px;
+  padding: 0 24px;
+  background: #1a2340;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s ease;
+  font-family: inherit;
+  flex-shrink: 0;
+}
+.generateBtn:hover:not(:disabled) { background: #c9a84c; }
+.generateBtn:disabled              { opacity: 0.6; cursor: not-allowed; }
+
+.validationError {
+  font-size: 12px;
+  color: #dc2626;
+  margin: 6px 0 0;
+}
+.helperText {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 10px 0 0;
+  line-height: 1.5;
+}
+
+/* ── Pending-API note ── */
+.noteCard {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.noteIcon { font-size: 18px; flex-shrink: 0; }
+.noteText { font-size: 13px; color: #92400e; margin: 0; line-height: 1.5; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .breadcrumb  { padding: 10px 16px; }
+  .topBar      { padding: 20px 20px 16px; }
+  .tabBar      { padding: 0 20px; }
+  .content     { padding: 20px; }
+  .inputRow    { flex-direction: column; align-items: stretch; }
+  .generateBtn { width: 100%; justify-content: center; }
+}

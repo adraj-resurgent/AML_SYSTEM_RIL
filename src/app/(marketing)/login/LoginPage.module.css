@@ -65,6 +65,16 @@
   margin-bottom: 40px;
 }
 
+.logoWrap a {
+  display: inline-block;
+  opacity: 1;
+  transition: opacity 0.2s;
+}
+
+.logoWrap a:hover {
+  opacity: 0.85;
+}
+
 .tagline {
   font-size: 32px;
   font-weight: 800;
@@ -247,6 +257,12 @@
   box-shadow: 0 0 0 3px rgba(212, 144, 10, 0.12);
 }
 
+.input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #f0f4fa;
+}
+
 /* autofill — keep light background */
 .input:-webkit-autofill,
 .input:-webkit-autofill:hover,
@@ -339,15 +355,39 @@
 .forgot {
   font-size: 13px;
   color: #d4900a;
-  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
   font-weight: 600;
   white-space: nowrap;
+  cursor: pointer;
   transition: color 0.2s;
 }
 
-.forgot:hover {
+.forgot:hover:not(:disabled) {
   color: #b8790a;
   text-decoration: underline;
+}
+
+.forgot:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Forgot password toast ── */
+.forgotToast {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-left: 3px solid #16a34a;
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-size: 13px;
+  color: #15803d;
+  line-height: 1.45;
 }
 
 /* ── Error ── */
@@ -503,6 +543,7 @@
   .left  { flex: none; padding: 36px 28px; }
   .right { padding: 36px 24px; }
   .tagline { font-size: 24px; }
-  .features { display: none; }
+  .features { gap: 10px; }
+  .feature:nth-child(n+4) { display: none; }
   .formCard { padding: 32px 24px; }
 }

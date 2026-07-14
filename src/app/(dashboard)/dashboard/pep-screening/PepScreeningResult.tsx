@@ -266,7 +266,7 @@ export function PepScreeningResultView({ result, onReset }: Props) {
             <p className={s.noMatchMeta}>Case ID: {result.caseOutcome.CaseId}</p>
           )}
         </div>
-        <div style={{ textAlign: 'center', marginTop: 20 }}>
+        <div style={{ marginTop: 20 }}>
           <button className={s.successBtn} onClick={onReset}>← Screen Another Entity</button>
         </div>
       </div>
@@ -310,13 +310,6 @@ export function PepScreeningResultView({ result, onReset }: Props) {
 
       {/* Actions */}
       <div className={s.resultActions}>
-        <button
-          className={s.downloadBtn}
-          onClick={handleDownload}
-          disabled={downloading}
-        >
-          {downloading ? '⏳ Generating…' : '⬇ Download Report'}
-        </button>
         <button className={s.successBtn} onClick={onReset}>← Screen Another Entity</button>
       </div>
 

@@ -148,17 +148,11 @@ export default function ScreeningClient() {
 
   const [activeTab,      setActiveTab]      = useState<'basic' | 'entity'>('basic');
 
-  // Basic Screening state
+  // Sanction Screening search-bar state
   const [bsQuery,        setBsQuery]        = useState('');
-  const [bsStatus,       setBsStatus]       = useState<'idle' | 'loading' | 'success' | 'error' | 'not-found'>('idle');
-  const [bsPdfUrl,       setBsPdfUrl]       = useState<string | null>(null);
-  const [bsCompany,      setBsCompany]      = useState('');
-  const [bsErrMsg,       setBsErrMsg]       = useState<string | null>(null);
   const [bsValidation,   setBsValidation]   = useState<string | null>(null);
 
   const inputRef = useRef<HTMLInputElement>(null);
-  const bsAbortRef    = useRef<AbortController | null>(null);
-  const bsObjectUrlRef = useRef<string | null>(null);
 
   /* ── On mount ── */
   useEffect(() => {
@@ -170,8 +164,6 @@ export default function ScreeningClient() {
     return () => {
       if (f) f.style.display = '';
       document.body.style.background = '';
-      bsAbortRef.current?.abort();
-      if (bsObjectUrlRef.current) URL.revokeObjectURL(bsObjectUrlRef.current);
     };
   }, []);
 
@@ -199,95 +191,9 @@ export default function ScreeningClient() {
     openPalette();
   };
 
-  /* ── Basic Screening search ── */
-  const handleBsSearch = async () => {
-    const name = bsQuery.trim();
-    if (!name) {
-      setBsValidation('Please enter an organisation name');
-      return;
-    }
-    setBsValidation(null);
-
-    // Abort any in-flight request and revoke previous object URL
-    bsAbortRef.current?.abort();
-    const controller = new AbortController();
-    bsAbortRef.current = controller;
-
-    if (bsObjectUrlRef.current) {
-      URL.revokeObjectURL(bsObjectUrlRef.current);
-      bsObjectUrlRef.current = null;
-      setBsPdfUrl(null);
-    }
-
-    setBsStatus('loading');
-    setBsErrMsg(null);
-
-    try {
-      const res = await fetch('/api/basic-screening', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ company_name: name }),
-        signal: controller.signal,
-      });
-
-      const ct = res.headers.get('content-type') ?? '';
-
-      if (!res.ok) {
-        if (res.status === 404) {
-          setBsCompany(name);
-          setBsStatus('not-found');
-          return;
-        }
-        let msg = `Request failed (${res.status})`;
-        if (ct.includes('application/json')) {
-          const errBody = await res.json().catch(() => null);
-          if (errBody?.error) msg = errBody.error;
-        }
-        setBsErrMsg(msg);
-        setBsStatus('error');
-        return;
-      }
-
-      if (!ct.includes('application/pdf')) {
-        setBsErrMsg('Unexpected response from report API.');
-        setBsStatus('error');
-        return;
-      }
-
-      const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
-      bsObjectUrlRef.current = url;
-      setBsPdfUrl(url);
-      setBsCompany(name);
-      setBsStatus('success');
-    } catch (err: unknown) {
-      if (err instanceof Error && err.name === 'AbortError') return;
-      console.error('Basic screening error:', err);
-      setBsErrMsg('Network error — please try again.');
-      setBsStatus('error');
-    }
-  };
-
-  /* ── Basic Screening download ── */
-  const handleBsDownload = () => {
-    if (!bsPdfUrl) return;
-    const safe = bsCompany
-      .replace(/[^a-zA-Z0-9]/g, '-')
-      .replace(/-+/g, '-')
-      .replace(/^-|-$/g, '');
-    const date = new Date().toISOString().slice(0, 10);
-    const filename = `Basic-Screening-${safe}-${date}.pdf`;
-    const a = document.createElement('a');
-    a.href = bsPdfUrl;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  };
-
-  /* ── Search ── */
-  const handleSearch = async () => {
-    const name = query.trim();
+  /* ── Search (also invoked by the Organisation name bar via handleSanctionSearch) ── */
+  const handleSearch = async (nameArg?: string) => {
+    const name = (nameArg ?? query).trim();
     if (!name || isLoading) return;
     setIsLoading(true);
     setError(false);
@@ -328,6 +234,17 @@ export default function ScreeningClient() {
     } finally {
       setIsLoading(false);
     }
+  };
+
+  /* ── Sanction Screening search bar ── */
+  const handleSanctionSearch = () => {
+    const name = bsQuery.trim();
+    if (!name) {
+      setBsValidation('Please enter an organisation name');
+      return;
+    }
+    setBsValidation(null);
+    handleSearch(name);
   };
 
   /* ── View results from history ── */
@@ -457,7 +374,7 @@ export default function ScreeningClient() {
       <nav className={s.breadcrumb} aria-label="Breadcrumb">
         <Link href="/dashboard" className={s.breadcrumbLink}>Dashboard</Link>
         <span className={s.breadcrumbSep}>›</span>
-        <span className={s.breadcrumbCurrent}>Entity Screening</span>
+        <span className={s.breadcrumbCurrent}>Sanction Screening</span>
       </nav>
 
       {/* ═══════════════════════════════════════
@@ -465,23 +382,15 @@ export default function ScreeningClient() {
           ═══════════════════════════════════════ */}
       <div className={s.topBar}>
         <div className={s.topBarLeft}>
-          <h1 className={s.pageTitle}>Entity &amp; Organisation Screening</h1>
+          <h1 className={s.pageTitle}>Sanction Screening</h1>
           <p className={s.pageSubtitle}>
             Screen individuals and entities across 13M+ global sanctions, PEP, and criminal records instantly.
           </p>
         </div>
-        <div className={s.topBarRight}>
-          <div className={s.searchTrigger} onClick={openPalette} role="button" tabIndex={0}
-               onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') openPalette(); }}>
-            <span className={s.searchTriggerIcon}>🔍</span>
-            <span className={s.searchTriggerText}>Search any entity or individual...</span>
-            <span className={s.searchTriggerHint}>Click to search</span>
-          </div>
-        </div>
       </div>
 
       {/* ═══════════════════════════════════════
-          TAB BAR — Basic Screening / Entity Screening
+          TAB BAR — Sanction Screening
           ═══════════════════════════════════════ */}
       <div className={s.bsTabBar} role="tablist">
         <button
@@ -492,22 +401,12 @@ export default function ScreeningClient() {
           className={`${s.bsTab} ${activeTab === 'basic' ? s.bsTabActive : ''}`}
           onClick={() => setActiveTab('basic')}
         >
-          Basic Screening
-        </button>
-        <button
-          id="entity-tab"
-          role="tab"
-          aria-selected={activeTab === 'entity'}
-          aria-controls="entity-panel"
-          className={`${s.bsTab} ${activeTab === 'entity' ? s.bsTabActive : ''}`}
-          onClick={() => setActiveTab('entity')}
-        >
-          Entity Screening
+          Sanction Screening
         </button>
       </div>
 
       {/* ═══════════════════════════════════════
-          BASIC SCREENING PANEL
+          SANCTION SCREENING PANEL
           ═══════════════════════════════════════ */}
       <div
         id="bs-panel"
@@ -526,316 +425,196 @@ export default function ScreeningClient() {
               placeholder="Enter organisation name (e.g. GLOBAL INDUSTRIAL CHEMICALS LIMITED)"
               value={bsQuery}
               onChange={e => { setBsQuery(e.target.value); if (bsValidation) setBsValidation(null); }}
-              onKeyDown={e => { if (e.key === 'Enter') handleBsSearch(); }}
-              disabled={bsStatus === 'loading'}
+              onKeyDown={e => { if (e.key === 'Enter') handleSanctionSearch(); }}
+              disabled={isLoading}
               autoComplete="off"
             />
             <button
               className={s.bsSearchBtn}
-              onClick={handleBsSearch}
-              disabled={bsStatus === 'loading' || !bsQuery.trim()}
-              aria-label="Generate basic screening report"
+              onClick={handleSanctionSearch}
+              disabled={isLoading || !bsQuery.trim()}
+              aria-label="Generate sanction screening report"
             >
-              {bsStatus === 'loading'
+              {isLoading
                 ? <><span className={s.bsSpinner} /> Generating report&hellip;</>
                 : 'Generate Report →'
               }
             </button>
           </div>
           {bsValidation && <p className={s.bsValidationError}>{bsValidation}</p>}
-          {bsStatus !== 'loading' && (
+          {!isLoading && (
             <p className={s.bsHelperText}>
-              Returns company registration details, director &amp; DIN information,
-              capital structure, and a due-diligence summary.
+              Screens against 13M+ global sanctions, PEP, and criminal watchlists,
+              with a downloadable report.
             </p>
           )}
         </div>
 
-        {/* ── Success: inline PDF viewer ── */}
-        {bsStatus === 'success' && bsPdfUrl && (
-          <div className={s.bsResultCard}>
-            <div className={s.bsResultHeader}>
-              <h2 className={s.bsCompanyHeading}>{bsCompany}</h2>
-              <button
-                className={s.bsDownloadBtn}
-                onClick={handleBsDownload}
-                aria-label="Download PDF report"
-              >
-                &darr; Download PDF
-              </button>
+        {/* ── Loading ── */}
+        {isLoading && (
+          <div className={s.paletteLoading}>
+            <div className={s.paletteSpinner} />
+            <div className={s.paletteLoadingText}>
+              <p className={s.paletteLoadingTitle}>Screening in progress...</p>
+              <p className={s.paletteLoadingSubtitle}>
+                Checking across 13M+ records from global sanctions, Interpol, PEP databases and more
+              </p>
             </div>
-            <iframe
-              src={bsPdfUrl}
-              className={s.bsPdfFrame}
-              title="Basic Screening Report"
-              aria-label="Basic screening PDF report"
-            />
           </div>
         )}
 
         {/* ── Error ── */}
-        {bsStatus === 'error' && (
+        {error && !isLoading && (
           <div className={s.bsErrorCard}>
             <p className={s.bsErrorMsg}>
-              {bsErrMsg ?? "Couldn't generate the report. Please try again."}
+              Screening failed. Please check your connection and try again.
             </p>
-            <button className={s.bsRetryBtn} onClick={handleBsSearch}>
+            <button className={s.bsRetryBtn} onClick={handleSanctionSearch}>
               ↺ Retry
             </button>
           </div>
         )}
 
-        {/* ── Not found ── */}
-        {bsStatus === 'not-found' && (
-          <div className={s.bsNotFoundCard}>
-            <p className={s.bsNotFoundMsg}>
-              No details found for &ldquo;{bsCompany}&rdquo;. Please check the name and try again.
-            </p>
-          </div>
-        )}
-      </div>
-
-      {/* ═══════════════════════════════════════
-          ENTITY SCREENING PANEL — existing mainContent
-          ═══════════════════════════════════════ */}
-      <div
-        id="entity-panel"
-        role="tabpanel"
-        aria-labelledby="entity-tab"
-        className={activeTab === 'entity' ? s.mainContent : s.mainContentHidden}
-      >
-
-        {/* ── VIEW 1: INBOX ── */}
-        <div className={activeView === 'inbox' ? s.inboxView : s.inboxViewHidden}
-             aria-hidden={activeView !== 'inbox'}>
-          <div className={s.inboxHeader}>
-            <div className={s.inboxHeaderLeft}>
-              <h2 className={s.inboxTitle}>Recent Screenings</h2>
-              {mounted && (
-                <span className={s.inboxCount}>
-                  {history.length} screening{history.length === 1 ? '' : 's'} this session
+        {/* ── Results ── */}
+        {norm && !isLoading && !error && (
+          <>
+            <div className={s.resultsSummaryBar}
+                 style={{ borderLeft: `4px solid ${riskBorderColor}` }}>
+              <div className={s.resultsSummaryLeft}>
+                <h2 className={s.resultsEntityName}>{norm.queriedName}</h2>
+                <span className={s.resultsMetaLine}>
+                  {norm.total} match{norm.total === 1 ? '' : 'es'} found
+                  {' · '}Screened in {norm.timeSec}
                 </span>
-              )}
-            </div>
-            {mounted && history.length > 0 && (
-              <button className={s.clearHistoryBtn} onClick={clearHistory}>Clear History</button>
-            )}
-          </div>
-
-          {!mounted ? null : history.length === 0 ? (
-            /* Empty state */
-            <div className={s.emptyInbox}>
-              <div className={s.emptyInboxIcon}>🔍</div>
-              <h3>No screenings yet</h3>
-              <p>
-                Search for any individual or organisation to begin.
-                Your screening history will appear here.
-              </p>
-              <div className={s.exampleChips}>
-                {['Nirav Modi', 'Goldman Sachs', 'Vijay Mallya'].map(name => (
-                  <span key={name} className={s.chip}
-                        onClick={() => prefillAndOpen(name)} role="button" tabIndex={0}
-                        onKeyDown={e => { if (e.key === 'Enter') prefillAndOpen(name); }}>
-                    Try: {name}
-                  </span>
-                ))}
               </div>
-            </div>
-          ) : (
-            /* History table */
-            <div className={s.historyTable}>
-              <table>
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>Entity / Individual</th>
-                    <th>Risk Level</th>
-                    <th>Matches</th>
-                    <th>Screened At</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {history.map((entry, i) => (
-                    <tr key={entry.id ?? i} onClick={() => viewResults(entry)} className={s.historyRow}>
-                      <td className={s.cellMuted}>{i + 1}</td>
-                      <td className={s.historyQuery}>{entry.query}</td>
-                      <td>
-                        <span className={`${s.riskBadge} ${
-                          entry.riskLevel === 'HIGH'   ? s.riskHigh
-                          : entry.riskLevel === 'MEDIUM' ? s.riskMedium
-                          : s.riskLow
-                        }`}>{entry.riskLevel}</span>
-                      </td>
-                      <td>{entry.matchCount} matches</td>
-                      <td className={s.cellMuted}>{formatTime(entry.timestamp)}</td>
-                      <td onClick={e => e.stopPropagation()} className={s.actionCell}>
-                        {entry.fullResults && (
-                          <button className={s.viewReportBtn}
-                                  onClick={() => viewResults(entry)}>View Report</button>
-                        )}
-                        <button className={s.reScreenBtn}
-                                onClick={() => prefillAndOpen(entry.query)}>Re-screen</button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </div>
-
-        {/* ── VIEW 3: RESULTS ── */}
-        <div className={activeView === 'results' ? s.resultsView : s.resultsViewHidden}
-             aria-hidden={activeView !== 'results'}>
-          {norm && (
-            <>
-              {/* Results header */}
-              <div className={s.resultsViewHeader}>
-                <button className={s.backToInbox} onClick={backToInbox}>
-                  ← Back to Screenings
+              <div className={s.resultsSummaryRight}>
+                <span className={`${s.riskBadgeXL} ${
+                  norm.riskLevel === 'HIGH'   ? s.riskBadgeXLHigh
+                  : norm.riskLevel === 'MEDIUM' ? s.riskBadgeXLMedium
+                  : s.riskBadgeXLLow
+                }`}>{norm.riskLevel} RISK</span>
+                <button
+                  className={s.downloadReportBtn}
+                  onClick={handleDownloadReport}
+                  disabled={isDownloading}
+                >
+                  {isDownloading
+                    ? <><span className={s.downloadSpinner} />{downloadStatus ?? 'Generating…'}</>
+                    : <>↓ Download Report</>
+                  }
                 </button>
-                <div className={s.resultsSummaryBar}
-                     style={{ borderLeft: `4px solid ${riskBorderColor}` }}>
-                  <div className={s.resultsSummaryLeft}>
-                    <h2 className={s.resultsEntityName}>{norm.queriedName}</h2>
-                    <span className={s.resultsMetaLine}>
-                      {norm.total} match{norm.total === 1 ? '' : 'es'} found
-                      {' · '}Screened in {norm.timeSec}
-                    </span>
-                  </div>
-                  <div className={s.resultsSummaryRight}>
-                    <span className={`${s.riskBadgeXL} ${
-                      norm.riskLevel === 'HIGH'   ? s.riskBadgeXLHigh
-                      : norm.riskLevel === 'MEDIUM' ? s.riskBadgeXLMedium
-                      : s.riskBadgeXLLow
-                    }`}>{norm.riskLevel} RISK</span>
-                    <button
-                      className={s.downloadReportBtn}
-                      onClick={handleDownloadReport}
-                      disabled={isDownloading}
-                    >
-                      {isDownloading
-                        ? <><span className={s.downloadSpinner} />{downloadStatus ?? 'Generating…'}</>
-                        : <>↓ Download Report</>
-                      }
-                    </button>
-                    <button className={s.newSearchBtn} onClick={openPalette}>+ New Search</button>
-                  </div>
-                </div>
-                {downloadError && (
-                  <p className={s.downloadError}>⚠ {downloadError}</p>
-                )}
               </div>
+            </div>
+            {downloadError && (
+              <p className={s.downloadError}>⚠ {downloadError}</p>
+            )}
 
-              {/* FATF flag */}
-              {norm.fatf && (
-                <div className={s.fatfBanner}>
-                  ⚠️ FATF Jurisdiction Flag: <strong>{norm.fatf}</strong>
+            {/* FATF flag */}
+            {norm.fatf && (
+              <div className={s.fatfBanner}>
+                ⚠️ FATF Jurisdiction Flag: <strong>{norm.fatf}</strong>
+              </div>
+            )}
+
+            {/* Results table */}
+            {norm.matches.length > 0 ? (
+              <>
+                <div className={s.resultsTableWrap}>
+                  <table className={s.resultsTable}>
+                    <thead>
+                      <tr>
+                        <th>#</th><th>Name</th><th>Source Agency</th><th>Source List</th>
+                        {showDOB && <th>DOB</th>}
+                        <th>Similarity</th><th>Risk Category</th>
+                        <th className={s.stickyRight}>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {displayed.map((m, i) => {
+                        const c = m.risk_category;
+                        const rowCls =
+                          c === 'criminal' || c.includes('sanction') ? s.rowDanger
+                          : c === 'informational' ? s.rowInfo
+                          : c === 'pep' ? s.rowPep
+                          : '';
+                        return (
+                          <tr key={(currentPage-1)*PAGE_SIZE+i} className={rowCls}>
+                            <td className={s.cellMuted}>{(currentPage-1)*PAGE_SIZE+i+1}</td>
+                            <td className={s.cellName}>{m.name}</td>
+                            <td>{m.source_agency}</td>
+                            <td>{m.source_list}</td>
+                            {showDOB && <td className={s.cellMuted}>{m.dob || '—'}</td>}
+                            <td><SimCell value={m.similarity} /></td>
+                            <td><RiskBadge category={m.risk_category} /></td>
+                            <td className={s.stickyRight}>
+                              {m.detail_page_url ? (
+                                <a
+                                  href={m.detail_page_url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className={s.viewBtn}
+                                >
+                                  View Source
+                                </a>
+                              ) : (
+                                <span className={s.viewBtnDisabled}>N/A</span>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
                 </div>
-              )}
-
-              {/* Results table */}
-              {norm.matches.length > 0 ? (
-                <>
-                  <div className={s.resultsTableWrap}>
-                    <table className={s.resultsTable}>
-                      <thead>
-                        <tr>
-                          <th>#</th><th>Name</th><th>Source Agency</th><th>Source List</th>
-                          {showDOB && <th>DOB</th>}
-                          <th>Similarity</th><th>Risk Category</th>
-                          <th className={s.stickyRight}>Action</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {displayed.map((m, i) => {
-                          const c = m.risk_category;
-                          const rowCls =
-                            c === 'criminal' || c.includes('sanction') ? s.rowDanger
-                            : c === 'informational' ? s.rowInfo
-                            : c === 'pep' ? s.rowPep
-                            : '';
-                          return (
-                            <tr key={(currentPage-1)*PAGE_SIZE+i} className={rowCls}>
-                              <td className={s.cellMuted}>{(currentPage-1)*PAGE_SIZE+i+1}</td>
-                              <td className={s.cellName}>{m.name}</td>
-                              <td>{m.source_agency}</td>
-                              <td>{m.source_list}</td>
-                              {showDOB && <td className={s.cellMuted}>{m.dob || '—'}</td>}
-                              <td><SimCell value={m.similarity} /></td>
-                              <td><RiskBadge category={m.risk_category} /></td>
-                              <td className={s.stickyRight}>
-                                {m.detail_page_url ? (
-                                  <a
-                                    href={m.detail_page_url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className={s.viewBtn}
-                                  >
-                                    View Source
-                                  </a>
-                                ) : (
-                                  <span className={s.viewBtnDisabled}>N/A</span>
-                                )}
-                              </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
+                {totalPages > 1 && (
+                  <div className={s.pagination}>
+                    <button className={s.pageBtn}
+                            onClick={() => setCurrentPage(p => Math.max(1, p-1))}
+                            disabled={currentPage === 1}>← Prev</button>
+                    <span className={s.pageInfo}>Page {currentPage} of {totalPages}</span>
+                    <button className={s.pageBtn}
+                            onClick={() => setCurrentPage(p => Math.min(totalPages, p+1))}
+                            disabled={currentPage === totalPages}>Next →</button>
                   </div>
-                  {totalPages > 1 && (
-                    <div className={s.pagination}>
-                      <button className={s.pageBtn}
-                              onClick={() => setCurrentPage(p => Math.max(1, p-1))}
-                              disabled={currentPage === 1}>← Prev</button>
-                      <span className={s.pageInfo}>Page {currentPage} of {totalPages}</span>
-                      <button className={s.pageBtn}
-                              onClick={() => setCurrentPage(p => Math.min(totalPages, p+1))}
-                              disabled={currentPage === totalPages}>Next →</button>
+                )}
+              </>
+            ) : (
+              <div className={s.noMatches}>✓ No matches found. This entity appears clear.</div>
+            )}
+
+            {/* ODI */}
+            <div className={s.odiCard}>
+              <h3 className={s.odiTitle}>ODI Cross Reference</h3>
+              {norm.odi?.found ? (
+                <>
+                  <div className={s.odiSummary}>
+                    {norm.odi.total_investments != null && (
+                      <span><strong>{norm.odi.total_investments}</strong> investment{norm.odi.total_investments === 1 ? '' : 's'}</span>
+                    )}
+                    {norm.odi.total_usd_mn != null && (
+                      <span><strong>${norm.odi.total_usd_mn}M</strong></span>
+                    )}
+                    {Array.isArray(norm.odi.countries) && norm.odi.countries.length > 0 && (
+                      <span>{norm.odi.countries.join(', ')}</span>
+                    )}
+                  </div>
+                  {(Array.isArray(norm.odi.top_investments) ? norm.odi.top_investments : []).map((inv: any, i: number) => (
+                    <div key={i} className={s.odiItem}>
+                      <strong>{inv.indian_party ?? '—'}</strong>
+                      {inv.jv_wos_name ? ` → ${inv.jv_wos_name}` : ''}
+                      {inv.country ? ` · ${inv.country}` : ''}
+                      {inv.total_usd_mn != null ? ` · $${inv.total_usd_mn}M` : ''}
+                      {inv.period_from ? ` · from ${inv.period_from}` : ''}
                     </div>
-                  )}
+                  ))}
                 </>
               ) : (
-                <div className={s.noMatches}>✓ No matches found. This entity appears clear.</div>
+                <p className={s.odiEmpty}>ℹ️ No ODI cross-reference data found for this entity.</p>
               )}
-
-              {/* ODI */}
-              <div className={s.odiCard}>
-                <h3 className={s.odiTitle}>ODI Cross Reference</h3>
-                {norm.odi?.found ? (
-                  <>
-                    <div className={s.odiSummary}>
-                      {norm.odi.total_investments != null && (
-                        <span><strong>{norm.odi.total_investments}</strong> investment{norm.odi.total_investments === 1 ? '' : 's'}</span>
-                      )}
-                      {norm.odi.total_usd_mn != null && (
-                        <span><strong>${norm.odi.total_usd_mn}M</strong></span>
-                      )}
-                      {Array.isArray(norm.odi.countries) && norm.odi.countries.length > 0 && (
-                        <span>{norm.odi.countries.join(', ')}</span>
-                      )}
-                    </div>
-                    {(Array.isArray(norm.odi.top_investments) ? norm.odi.top_investments : []).map((inv: any, i: number) => (
-                      <div key={i} className={s.odiItem}>
-                        <strong>{inv.indian_party ?? '—'}</strong>
-                        {inv.jv_wos_name ? ` → ${inv.jv_wos_name}` : ''}
-                        {inv.country ? ` · ${inv.country}` : ''}
-                        {inv.total_usd_mn != null ? ` · $${inv.total_usd_mn}M` : ''}
-                        {inv.period_from ? ` · from ${inv.period_from}` : ''}
-                      </div>
-                    ))}
-                  </>
-                ) : (
-                  <p className={s.odiEmpty}>ℹ️ No ODI cross-reference data found for this entity.</p>
-                )}
-              </div>
-            </>
-          )}
-        </div>
-
-      </div>{/* /entity-panel */}
+            </div>
+          </>
+        )}
+      </div>
 
       {/* ═══════════════════════════════════════
           COMMAND PALETTE — VIEW 2
@@ -912,7 +691,7 @@ export default function ScreeningClient() {
           {error && !isLoading && (
             <div className={s.paletteError}>
               <span>⚠️ Screening failed. Please check your connection and try again.</span>
-              <button onClick={handleSearch} className={s.paletteRetryBtn}>↺ Retry</button>
+              <button onClick={() => handleSearch()} className={s.paletteRetryBtn}>↺ Retry</button>
             </div>
           )}
 
@@ -921,7 +700,7 @@ export default function ScreeningClient() {
             <span className={s.paletteFooterHint}>Press Enter or click Screen Now to search</span>
             <button
               className={s.paletteScreenBtn}
-              onClick={handleSearch}
+              onClick={() => handleSearch()}
               disabled={!query.trim() || isLoading}
             >
               {isLoading ? 'Screening...' : 'Screen Now →'}

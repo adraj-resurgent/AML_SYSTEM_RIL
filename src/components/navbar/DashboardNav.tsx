@@ -28,8 +28,6 @@ const HelpIcon = () => (
 const NAV_LINKS = [
   { label: 'Command Centre',       href: '/dashboard',           soon: false },
   { label: 'Screening & Bulk Ops', href: '/dashboard/screening', soon: false },
-  { label: 'Risk Triage',          href: '/dashboard/triage',    soon: true  },
-  { label: 'Analytics & Audit',    href: '/dashboard/analytics', soon: true  },
 ];
 
 /* ─── Profile dropdown items ─────────────────────────────────── */

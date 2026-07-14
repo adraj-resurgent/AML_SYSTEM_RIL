@@ -1,0 +1,155 @@
+/* ==========================================================================
+   "Trusted by" client logo strip — infinite marquee, full colour, premium feel
+   ========================================================================== */
+
+.section {
+  background: linear-gradient(180deg, #f8f9fb 0%, #ffffff 100%);
+  padding: 52px 0 44px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.inner {
+  max-width: var(--max-width, 1200px);
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--color-text-muted, #6b7280);
+  margin-bottom: 36px;
+}
+
+/* ---------- Marquee ---------- */
+
+/* Outer container masks overflow and anchors the fade edges */
+.marqueeWrapper {
+  position: relative;
+  overflow: hidden;
+  /* Soft fade on left/right edges so scroll feels infinite */
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
+/* The track is twice as wide — first copy scrolls left, second copy follows */
+.marqueeTrack {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+/* Pause on hover so users can read / interact */
+.marqueeWrapper:hover .marqueeTrack {
+  animation-play-state: paused;
+}
+
+/* ---------- Individual logo card ---------- */
+.logoCard {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 88px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 14px 18px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  cursor: default;
+}
+
+.logoCard:hover {
+  transform: scale(1.07);
+  box-shadow:
+    0 6px 24px rgba(30, 58, 95, 0.14),
+    0 0 0 2px rgba(212, 144, 10, 0.35);
+  border-color: rgba(212, 144, 10, 0.5);
+}
+
+.logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+}
+
+/* ---------- Disclaimer ---------- */
+.disclaimer {
+  margin-top: 32px;
+  font-size: 13px;
+  color: var(--color-text-muted, #6b7280);
+  line-height: 1.55;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Keyframe: scroll one full set (5 logos × (160px + 32px gap) = 960px) ---------- */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    /* Shift by exactly half the track (one copy of the logos) */
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Mobile: 2-column grid fallback ---------- */
+@media (max-width: 640px) {
+  .marqueeWrapper {
+    mask-image: none;
+    -webkit-mask-image: none;
+    overflow: visible;
+  }
+
+  .marqueeTrack {
+    animation: none;
+    width: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    /* Show only the first 5 cards (one real set) */
+  }
+
+  /* Hide the duplicate set on mobile */
+  .marqueeTrack > *:nth-child(n + 6) {
+    display: none;
+  }
+
+  .logoCard {
+    width: 100%;
+    height: 80px;
+  }
+}
+
+/* Respect reduced-motion — freeze the scroll */
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack {
+    animation-play-state: paused;
+  }
+}

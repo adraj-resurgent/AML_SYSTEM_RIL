@@ -26,24 +26,35 @@
   flex-direction: row;
   align-items: center;
   gap: 32px;
+  overflow: visible; /* never clip the orbit ring/labels */
   animation: fadeInUp 0.8s ease both;
 }
 
-/* Left/right columns — widths extracted from inline styles so media
-   queries can collapse them to full width on tablet/mobile. */
+/* Left/right columns. The orbit is now self-contained within its own ~440px
+   footprint (relative polar geometry), so the right column doesn't need to
+   clip — overflow:visible keeps every label fully on screen. */
 .heroLeft {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  width: 60%;
+  width: 55%;
+  min-width: 0; /* allow shrinking without forcing overflow */
   justify-content: center;
+  position: relative;
+  z-index: 2; /* text always sits above the orbit */
 }
 
+/* The orbit is 440px with max-width:100% — it needs a parent with a real
+   resolved width to size against. A shrink-wrapped (flex:0 0 auto) parent
+   collapses it to ~0, which crammed the labels into the corner. 45% gives the
+   orbit ~480px of room at the 1200px max-width. */
 .heroRight {
-  width: 40%;
+  width: 45%;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: visible;
 }
 
 /* ---------- Left content ---------- */
@@ -125,6 +136,54 @@
   transform: scale(1.03);
 }
 
+/* ---------- CTAs ---------- */
+.ctaRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ctaPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: 8px;
+  background-color: #d4900a;
+  color: #1E3A5F;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ctaPrimary:hover {
+  background-color: #b67d08;
+  transform: scale(1.02);
+  box-shadow: 0 8px 20px rgba(245, 166, 35, 0.35);
+}
+
+.ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.ctaSecondary:hover {
+  border-color: #d4900a;
+  background-color: rgba(212, 144, 10, 0.12);
+}
+
 /* ---------- Right visual ---------- */
 .visual {
   display: flex;
@@ -159,16 +218,26 @@
   .inner {
     flex-direction: column;
     text-align: center;
+    overflow: visible; /* allow the stacked orbit to size naturally */
+    min-height: 0;
   }
+  /* Stack vertically: left column (text) on top, orbit below. */
   .heroLeft {
+    flex: 1 1 auto;
     width: 100%;
+    max-width: 100%;
     align-items: center;
     text-align: center;
+    order: 0;
   }
+  /* Let the orbit's own per-breakpoint width define the size (it sets equal
+     width+height to stay circular). Capping the column narrower than the orbit
+     would squash width while height stayed fixed → an oval. */
   .heroRight {
-    width: 100%;
-    max-width: 380px;
-    margin: 0 auto;
+    flex: 0 0 auto;
+    width: auto;
+    margin: 32px auto 0;
+    order: 1;
   }
   .label {
     align-self: center;
@@ -179,9 +248,11 @@
   .searchBar {
     margin: 0 auto;
   }
+  .ctaRow {
+    justify-content: center;
+  }
   .visual {
     margin-top: 32px;
-    order: -1;
   }
 }
 
@@ -194,8 +265,3 @@
   }
 }
 
-@media (max-width: 480px) {
-  .heroRight {
-    max-width: 300px;
-  }
-}

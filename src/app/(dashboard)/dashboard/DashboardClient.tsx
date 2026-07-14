@@ -98,6 +98,9 @@ const PRODUCTS = [
   { id: 'adverse', icon: '📰', name: 'Adverse Media Coverage',
     desc: 'Surface reputational and regulatory risk by scanning 700+ financial and regulatory sources for adverse signals — fraud, litigation, insolvency — with severity classification.',
     active: true, href: '/dashboard/adverse-media' },
+  { id: 'aml-report', icon: '📋', name: 'AML Report',
+    desc: 'Compile sanction, PEP, adverse media and director integrity checks into a single audit-ready AML due diligence report with an overall risk verdict.',
+    active: true, href: '/dashboard/aml-report' },
 ];
 
 /* ─── Props ─────────────────────────────────────────────────── */

@@ -89,16 +89,8 @@ export default function ProductSection({ items = defaultProducts }: ProductSecti
           className={styles.track}
           ref={scrollRef}
           style={{
-            display: 'flex',
-            flexDirection: 'row',
-            gap: '24px',
-            overflowX: 'auto',
-            overflowY: 'visible',
-            WebkitOverflowScrolling: 'touch',
-            scrollBehavior: 'smooth',
-            // extra top/bottom room so the hover-lift + glow isn't clipped on iOS
+            // extra vertical room so the hover-lift + glow isn't clipped on iOS
             padding: '30px 10px 50px',
-            alignItems: 'stretch',
           }}
         >
           {items.map((product) => (
